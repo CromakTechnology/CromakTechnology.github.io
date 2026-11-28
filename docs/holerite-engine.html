@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO & INDEXAÇÃO GOOGLE -->
+    <title>Cromak Holerite Engine — Manual Técnico Oficial &amp; Guia das 8 Abas (v2.0.0)</title>
+    <meta name="description" content="Manual técnico oficial do Cromak Holerite Engine v2.0.0. Guia completo das 8 abas: Dashboard Executivo, Emissão de Holerites CLT Modelos 1 e 2, cálculo automático de INSS/IRRF/FGTS, Excel (.xlsx), SQLite local, Commerce 360 e licenciamento offline.">
+    <meta name="keywords" content="Cromak Holerite Engine manual, folha de pagamento clt manual, calculo inss irrf automatico, holerite pdf modelo 1 e 2, sqlite commerce 360, exportar holerite excel">
+    <meta name="author" content="Cromak Technology">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://cromaktechnology.github.io/docs/holerite-engine.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://cromaktechnology.github.io/docs/holerite-engine.html">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cromak Technology">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://cromaktechnology.github.io/docs/holerite-engine.html">
+    <meta property="og:title" content="Cromak Holerite Engine v2.0.0 — Manual Técnico Oficial">
+    <meta property="og:description" content="Documentação completa do Cromak Holerite Engine: 8 abas integradas, motor CLT, PDF Modelos 1 e 2, lote, Excel (.xlsx), SQLite local e Commerce 360.">
+    <meta property="og:image" content="https://cromaktechnology.github.io/images/holerite-engine/holerite-engine.png">
+
+    <!-- BRANDING & FAVICONS -->
+    <meta name="theme-color" content="#0d0f12">
+    <link rel="icon" type="image/png" href="../images/cromak_technology_logo_small.png">
+    <link rel="apple-touch-icon" href="../images/cromak_technology_logo_small.png">
+
+    <!-- DADOS ESTRUTURADOS JSON-LD (SCHEMA.ORG TECHARTICLE) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Cromak Holerite Engine v2.0.0 — Manual Técnico Oficial & Guia de Operação",
+      "description": "Manual técnico completo do Cromak Holerite Engine v2.0.0: Dashboard executivo, cálculo CLT automático (INSS, IRRF, FGTS), geração de holerites PDF Modelos 1 e 2, exportação Excel (.xlsx), SQLite local e integração Commerce 360.",
+      "url": "https://cromaktechnology.github.io/docs/holerite-engine.html",
+      "image": "https://cromaktechnology.github.io/images/holerite-engine/holerite-engine.png",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Cromak Technology",
+        "url": "https://cromaktechnology.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cromak Technology",
+        "url": "https://cromaktechnology.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cromaktechnology.github.io/images/cromak_technology_logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://cromaktechnology.github.io/docs/holerite-engine.html"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            --bg-body: #0d0f12;
+            --bg-sidebar: #13161c;
+            --bg-card: #181b22;
+            --bg-card-alt: #1e222b;
+            --border-color: #262b36;
+            --primary: #f43f5e;
+            --primary-light: #fb7185;
+            --primary-hover: #fda4af;
+            --success: #2ea043;
+            --warning: #d29922;
+            --danger: #ef4444;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --code-bg: #090b0e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 320px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0; bottom: 0; left: 0;
+            overflow-y: auto;
+            padding: 25px 20px;
+            z-index: 100;
+        }
+        #sidebar::-webkit-scrollbar { width: 6px; }
+        #sidebar::-webkit-scrollbar-thumb { background-color: var(--border-color); border-radius: 3px; }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .brand-logo-img {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            display: block;
+        }
+        .brand-text h1 { font-size: 15px; font-weight: 700; color: #fff; }
+        .brand-text p { font-size: 11px; color: var(--primary-light); text-transform: uppercase; font-weight: 600; }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary-light); text-decoration: none; font-size: 13px; font-weight: 600;
+            margin-bottom: 10px; padding: 6px 10px; border-radius: 6px;
+            background: rgba(244, 63, 94, 0.09); border: 1px solid rgba(244, 63, 94, 0.25);
+            transition: 0.2s ease; width: 100%;
+        }
+        .back-link:hover { background: rgba(244, 63, 94, 0.18); }
+        .back-link svg { flex-shrink: 0; }
+
+        .sidebar-nav { list-style: none; }
+        .sidebar-section-title {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            color: var(--text-muted); margin: 20px 0 8px 10px; letter-spacing: 1px;
+        }
+        .sidebar-nav li a {
+            display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+            color: #c9d1d9; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .sidebar-nav li a svg { flex-shrink: 0; color: var(--primary-light); opacity: 0.85; }
+        .sidebar-nav li a:hover {
+            background-color: var(--bg-card); color: var(--primary-light); transform: translateX(3px);
+        }
+
+        #content {
+            margin-left: 320px;
+            flex: 1;
+            padding: 40px 60px 90px;
+            max-width: 1240px;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.14) 0%, rgba(19, 22, 28, 0.85) 100%);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-light);
+            border-radius: 12px; padding: 30px; margin-bottom: 40px;
+        }
+        .doc-header h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+        .doc-header p { color: var(--text-muted); font-size: 15px; }
+
+        .badge-list { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .badge {
+            display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 20px;
+            font-size: 12px; font-weight: 600; background-color: var(--bg-card);
+            border: 1px solid var(--border-color); color: #c9d1d9;
+        }
+        .badge.primary { border-color: rgba(244, 63, 94, 0.45); color: var(--primary-light); }
+        .badge.success { border-color: rgba(46, 160, 67, 0.45); color: #3fb950; }
+        .badge.warning { border-color: rgba(210, 153, 34, 0.45); color: #e3b341; }
+
+        .chapter { margin-bottom: 50px; scroll-margin-top: 30px; }
+        .chapter h2 {
+            font-size: 22px; color: #fff; font-weight: 700; border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+        }
+        .chapter h2 span.ch-num {
+            background-color: rgba(244, 63, 94, 0.18); color: var(--primary-light);
+            font-size: 13px; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+        .chapter h3 { font-size: 16px; color: var(--primary-light); margin: 20px 0 10px; }
+        .chapter p { margin-bottom: 15px; color: #c9d1d9; font-size: 14.5px; line-height: 1.7; }
+        .chapter ul, .chapter ol { margin-left: 20px; margin-bottom: 15px; color: #c9d1d9; font-size: 14px; line-height: 1.8; }
+        .chapter li { margin-bottom: 8px; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; }
+        .sub-card { background-color: var(--bg-card-alt); border: 1px solid var(--border-color); border-radius: 6px; padding: 15px; }
+        .sub-card h4 { color: var(--primary-light); margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+        .sub-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background-color: var(--bg-card); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 16px; border: 1px solid var(--border-color); text-align: left; font-size: 14px; }
+        th { background-color: var(--bg-card-alt); color: var(--primary-light); font-weight: 600; }
+
+        code { background-color: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: var(--primary-light); border: 1px solid var(--border-color); }
+        .callout {
+            padding: 15px 20px; border-radius: 8px; margin: 20px 0; font-size: 14px;
+            background: rgba(244, 63, 94, 0.08); border-left: 4px solid var(--primary-light); color: #e6edf3;
+        }
+        .callout.callout-success { background: rgba(46, 160, 67, 0.08); border-left-color: var(--success); }
+        .callout.callout-warning { background: rgba(210, 153, 34, 0.08); border-left-color: var(--warning); }
+
+        .btn-print {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; margin-top: 22px;
+            background: linear-gradient(135deg, var(--primary) 0%, #181b22 100%);
+            color: white; border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .btn-print:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35); }
+
+        #backToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 26px;
+            left: 345px;
+            z-index: 999;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            background-color: var(--primary);
+            color: #fff;
+            cursor: pointer;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(244, 63, 94, 0.45);
+        }
+        #backToTopBtn:hover {
+            background-color: #e11d48;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 22px rgba(244, 63, 94, 0.7);
+        }
+
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            #sidebar { width: 100%; position: relative; height: auto; }
+            #content { margin-left: 0; padding: 20px 20px 80px; }
+            #backToTopBtn { left: 18px; bottom: 20px; width: 40px; height: 40px; font-size: 17px; }
+        }
+
+        @media print {
+            body { background: #fff; color: #000; }
+            #sidebar, #backToTopBtn { display: none !important; }
+            #content { margin: 0; padding: 0; max-width: 100%; }
+            table, .sub-card { border-color: #ccc; background: #fafafa; color: #000; }
+            .doc-header h1, .chapter h2 { color: #000; }
+            code { background: #eee; color: #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <a href="../pt/documentacao.html" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Central de Documentação
+        </a>
+        <a href="../pt/holerite-engine.html" class="back-link" style="margin-bottom: 18px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Página do Produto
+        </a>
+        <div class="brand-container">
+            <img src="../images/holerite-engine/holerite-engine.png" alt="Cromak Holerite Engine" class="brand-logo-img">
+            <div class="brand-text">
+                <h1>Cromak Holerite Engine</h1>
+                <p>Manual Oficial v2.0.0</p>
+            </div>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="sidebar-section-title">Capítulos Técnicos</li>
+            <li><a href="#visao-geral"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> <span>01. Visão Geral &amp; Arquitetura</span></a></li>
+            <li><a href="#dashboard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> <span>02. Dashboard &amp; KPIs</span></a></li>
+            <li><a href="#emitir-holerites"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span>03. Emissão, PDF &amp; Excel</span></a></li>
+            <li><a href="#calculo-clt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span>04. Motor de Cálculo CLT</span></a></li>
+            <li><a href="#colaboradores-empresas"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> <span>05. Empresas &amp; Colaboradores</span></a></li>
+            <li><a href="#rubricas-favoritos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> <span>06. Rubricas &amp; Favoritos</span></a></li>
+            <li><a href="#sqlite-commerce"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg> <span>07. SQLite &amp; Commerce 360</span></a></li>
+            <li><a href="#paths-licenca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> <span>08. Diretórios &amp; Licenciamento</span></a></li>
+        </ul>
+
+        <button class="btn-print" onclick="window.print()" title="Imprimir ou Salvar Manual em PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir / Salvar PDF
+        </button>
+    </aside>
+
+    <main id="content">
+        <div class="doc-header">
+            <h1>Cromak Holerite Engine v2.0.0 — Manual Técnico Oficial</h1>
+            <p>Documentação completa de engenharia e operação para folha de pagamento CLT, cálculo automático de INSS/IRRF/FGTS, emissão de holerites PDF (Modelos 1 e 2), exportação Excel, banco SQLite local e integração Commerce 360.</p>
+            <div class="badge-list">
+                <span class="badge primary">Versão 2.0.0 (Build 2026.11)</span>
+                <span class="badge success">Padrão CLT Brasil · PyQt6 x64</span>
+                <span class="badge">PDF Vetorial A4 · XLSX · CSV</span>
+                <span class="badge warning">100% Offline · SQLite Local</span>
+            </div>
+        </div>
+
+        <!-- 01 -->
+        <section id="visao-geral" class="chapter">
+            <h2><span class="ch-num">01</span> Visão Geral &amp; Arquitetura</h2>
+            <p>O <strong>Cromak Holerite Engine v2.0.0</strong> consolida 8 abas operacionais para gestão completa de folha de pagamento trabalhista (padrão brasileiro CLT) em uma interface desktop nativa em <code>PyQt6</code> com persistência transacional em <code>SQLite</code>.</p>
+            <div class="grid-2">
+                <div class="sub-card">
+                    <h4>Zero Dependência de Nuvem</h4>
+                    <p>Todos os cálculos, lançamentos, holerites PDF e planilhas Excel são processados localmente na máquina, sem envio de dados salariais ou CPFs para servidores externos.</p>
+                </div>
+                <div class="sub-card">
+                    <h4>Bandeja do Sistema (System Tray)</h4>
+                    <p>Permite minimizar o aplicativo diretamente para a área de notificação do Windows, mantendo acesso rápido durante o fechamento mensal da folha.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 -->
+        <section id="dashboard" class="chapter">
+            <h2><span class="ch-num">02</span> Dashboard Executivo &amp; KPIs</h2>
+            <p>A primeira aba fornece uma leitura instantânea da saúde financeira e operacional da folha de pagamento:</p>
+            <ul>
+                <li><strong>Indicadores (KPIs):</strong> Contagem em tempo real de Empresas cadastradas, Colaboradores ativos e Total Líquido da folha.</li>
+                <li><strong>Gráficos Gerenciais:</strong> Comparativo visual entre vencimentos, descontos e evolução de competências.</li>
+                <li><strong>Atalhos de Clique Rápido:</strong> Botões diretos para abrir <em>Emitir Holerites</em>, <em>Colaboradores</em> ou <em>Empresa</em> sem navegar manualmente pelo menu.</li>
+            </ul>
+        </section>
+
+        <!-- 03 -->
+        <section id="emitir-holerites" class="chapter">
+            <h2><span class="ch-num">03</span> Emissão de Holerites, PDF Modelos 1 &amp; 2 e Excel</h2>
+            <p>Na aba <strong>Emitir Holerites</strong>, você seleciona a Empresa, o Colaborador, a Competência (<code>Mês/Ano</code>) e o layout de impressão:</p>
+            <div class="grid-2">
+                <div class="sub-card">
+                    <h4>Modelo 1 — Colorido (Verde)</h4>
+                    <p>Recibo de pagamento moderno com cabeçalho verde institucional, ideal para envio digital por e-mail/WhatsApp ou impressão colorida.</p>
+                </div>
+                <div class="sub-card">
+                    <h4>Modelo 2 — Clássico Corporativo</h4>
+                    <p>Layout tradicional monocromático de alta legibilidade, otimizado para impressão em lote e arquivo físico contábil.</p>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Pré-visualizar Modelo:</strong> Abre o visualizador PDF integrado antes da gravação definitiva.</li>
+                <li><strong>Gerar Holerite PDF / Gerar Lote do Mês:</strong> Gera o recibo individual ou um único PDF contendo todos os colaboradores da empresa na competência.</li>
+                <li><strong>Exportar Excel (.xlsx):</strong> Gera planilha estruturada pronta para conferência contábil.</li>
+                <li><strong>Edição Inline:</strong> Dê duplo clique (ou botão direito) nas colunas <em>Referência</em>, <em>Vencimentos</em> ou <em>Descontos</em> para ajustar valores manualmente.</li>
+            </ul>
+        </section>
+
+        <!-- 04 -->
+        <section id="calculo-clt" class="chapter">
+            <h2><span class="ch-num">04</span> Motor de Cálculo CLT Automático</h2>
+            <p>O botão <strong>Auto-Calcular</strong> aplica as regras vigentes do padrão brasileiro CLT sobre os proventos tributáveis do colaborador:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tributo / Evento</th>
+                        <th>Código Padrão</th>
+                        <th>Comportamento do Motor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Salário Base</strong></td>
+                        <td><code>101</code></td>
+                        <td>Puxado automaticamente do cadastro do colaborador (referência <code>30 d</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>INSS</strong></td>
+                        <td><code>973</code></td>
+                        <td>Cálculo por faixas progressivas reais da tabela previdenciária configurada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IRRF s/ Salário</strong></td>
+                        <td><code>987</code></td>
+                        <td>Base líquida após INSS e dedução por dependente, aplicando alíquota e parcela a deduzir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Calcular Todos</strong></td>
+                        <td>Lote</td>
+                        <td>Processa automaticamente todos os colaboradores ativos da empresa na competência selecionada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 05 -->
+        <section id="colaboradores-empresas" class="chapter">
+            <h2><span class="ch-num">05</span> Gestão de Empresas &amp; Colaboradores</h2>
+            <p>As abas <strong>Colaboradores</strong> e <strong>Empresa</strong> suportam múltiplos CNPJs e equipes extensas:</p>
+            <ul>
+                <li><strong>Código Numérico Limpo:</strong> O código do funcionário exibe apenas dígitos padronizados (ex.: <code>009</code>, <code>098</code>, <code>254</code>) tanto nas grades quanto no PDF do holerite.</li>
+                <li><strong>Divisórias Redimensionáveis (<code>&lt;|&gt;</code>):</strong> Arraste a divisória entre o formulário lateral esquerdo e a tabela à direita para ajustar o espaço conforme seu monitor.</li>
+                <li><strong>Importação CSV em Massa:</strong> Importe listas inteiras de empresas e colaboradores a partir de planilhas CSV.</li>
+            </ul>
+        </section>
+
+        <!-- 06 -->
+        <section id="rubricas-favoritos" class="chapter">
+            <h2><span class="ch-num">06</span> Rubricas, Parâmetros &amp; Favoritos</h2>
+            <p>Em <strong>Rubricas e Parâmetros</strong> você gerencia eventos customizados (proventos e descontos) e mantém as tabelas de INSS, IRRF e FGTS atualizadas. Já a aba <strong>Favoritos</strong> permite salvar conjuntos de rubricas frequentes para reaplicar em segundos.</p>
+        </section>
+
+        <!-- 07 -->
+        <section id="sqlite-commerce" class="chapter">
+            <h2><span class="ch-num">07</span> Banco SQLite Local &amp; Integração Commerce 360</h2>
+            <p>Na aba <strong>Preferências</strong>, você pode alternar entre dois modos de banco de dados:</p>
+            <ul>
+                <li><strong>Dados Locais (SQLite):</strong> Banco dedicado armazenado em <code>Documentos\Cromak Holerite Engine\holerite_engine.db</code>.</li>
+                <li><strong>Commerce 360:</strong> Leitura direta da base do sistema Cromak Commerce 360 instalada na mesma máquina, evitando redigitação de cadastros.</li>
+            </ul>
+            <div class="callout callout-success">
+                <strong>Dica de Backup:</strong> Com o programa fechado, copie apenas o arquivo <code>holerite_engine.db</code> para garantir backup integral de empresas, colaboradores, rubricas e holerites.
+            </div>
+        </section>
+
+        <!-- 08 -->
+        <section id="paths-licenca" class="chapter">
+            <h2><span class="ch-num">08</span> Diretórios, Temas &amp; Licenciamento</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Especificação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Instalação Padrão (x64)</strong></td>
+                        <td><code>C:\Program Files\Cromak Technology\Holerite Engine</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pasta de Dados (Documentos)</strong></td>
+                        <td><code>%USERPROFILE%\Documents\Cromak Holerite Engine\holerite_engine.db</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Temas Dark Premium</strong></td>
+                        <td>Rosa Coral (Oficial), Esmeralda e Azul Ciano (configurável em Preferências).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Licenciamento Offline</strong></td>
+                        <td>40 dias de avaliação gratuita + Licença Vitalícia vinculada ao HWID (<code>CMKHE-</code>) por <strong>US$ 9,90</strong> (oferta de lançamento de US$ 39,00).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <button id="backToTopBtn" title="Voltar ao topo">↑</button>
+    <script src="../js/main.js"></script>
+</body>
+</html>

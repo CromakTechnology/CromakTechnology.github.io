@@ -146,6 +146,7 @@ document.addEventListener("DOMContentLoaded", function() {
                                     <a href="converter.html">Universal Converter</a>
                                     <a href="dock.html">Dock</a>
                                     <a href="file-finder.html">File Finder</a>
+                                    <a href="holerite-engine.html">Holerite Engine</a>
                                     <a href="new-tab-service.html">NewTab</a>
                                     <a href="png_to_ico_converter.html">PNG To ICO Converter</a>
                                     <a href="photoviewer.html">Photo Viewer</a>
@@ -505,6 +506,18 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "file finder buscador localizar arquivos pdf docx xlsx duplicados sha256 renomear lote espaco disco regex"
         },
         {
+            file: "holerite-engine.html",
+            category: "utils",
+            categoryName: t.cat_utils,
+            badgeClass: "cromak-badge-utils",
+            badge: lang === "pt" ? "Folha CLT / PDF & Excel" : "CLT Payroll / PDF & Excel",
+            name: "Cromak Holerite Engine",
+            desc: lang === "pt"
+                ? "Sistema de folha de pagamento CLT com Dashboard, cálculo automático de INSS/IRRF, Holerites PDF Modelos 1 e 2, lote, Excel e SQLite offline."
+                : "Complete Brazilian CLT payroll desktop engine with Dashboard, automatic INSS/IRRF calculations, PDF/Excel payslips, and local SQLite.",
+            keywords: "holerite engine folha pagamento clt inss irrf fgts pdf excel sqlite commerce 360 recibo salario"
+        },
+        {
             file: "dock.html",
             category: "utils",
             categoryName: t.cat_utils,
@@ -811,7 +824,49 @@ document.addEventListener("DOMContentLoaded", function() {
 
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
-    localStorage.setItem("idioma_preferido", lang);
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
+    var paginasSomentePT = ["holerite-engine.html"];
+
+    if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
+        exibirAvisoIdiomaExclusivoPT();
+        return;
+    }
+
+    localStorage.setItem("idioma_preferido", lang);
     window.location.href = "../" + lang + "/" + paginaAtual;
+}
+
+function exibirAvisoIdiomaExclusivoPT() {
+    var existente = document.getElementById("cromak-lang-notice-modal");
+    if (existente) {
+        existente.style.display = "flex";
+        return;
+    }
+
+    var overlay = document.createElement("div");
+    overlay.id = "cromak-lang-notice-modal";
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(5,8,15,0.78);backdrop-filter:blur(6px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
+
+    overlay.innerHTML = `
+        <div style="background:#0f141f;border:1px solid rgba(244,63,94,0.45);border-radius:14px;max-width:440px;width:100%;padding:26px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:center;color:#e6edf3;font-family:'Segoe UI',sans-serif;">
+            <div style="width:48px;height:48px;margin:0 auto 14px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.4);display:flex;align-items:center;justify-content:center;color:#fb7185;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <h3 style="margin:0 0 10px;font-size:1.2rem;color:#ffffff;">Disponível apenas em Português (PT-BR)</h3>
+            <p style="margin:0 0 20px;font-size:0.95rem;line-height:1.6;color:#94a3b8;">
+                O <strong style="color:#fff;">Cromak Holerite Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT, INSS, IRRF e FGTS</strong>), por isso não está disponível na versão em inglês.
+            </p>
+            <button type="button" id="cromak-lang-notice-ok" style="background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(244,63,94,0.35);">
+                Entendi
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    document.getElementById("cromak-lang-notice-ok").addEventListener("click", function() {
+        overlay.style.display = "none";
+    });
+    overlay.addEventListener("click", function(e) {
+        if (e.target === overlay) overlay.style.display = "none";
+    });
 }
