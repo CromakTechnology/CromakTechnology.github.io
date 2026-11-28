@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const closeBtn = document.getElementById("closeLightbox");
 
     if (modal && modalImg && closeBtn) {
-        document.querySelectorAll('.lightbox-trigger, .screenshot-main').forEach(img => {
+        document.querySelectorAll('.lightbox-trigger, .screenshot-main, .arsenal-img-container img').forEach(img => {
             img.addEventListener('click', function() {
                 modal.style.display = "block";
                 modalImg.src = this.src;

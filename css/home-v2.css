@@ -610,12 +610,32 @@
     }
 }
 
+.arsenal-img-container img {
+    cursor: zoom-in;
+}
+
 /* Adaptação para tablets e dispositivos móveis */
 @media (max-width: 820px) {
+    .arsenal-view-switch-wrapper {
+        display: none;
+    }
+
     .arsenal-grid.cols-2,
     .arsenal-grid.cols-3 {
         grid-template-columns: 1fr !important;
         max-width: 480px !important;
+    }
+
+    .arsenal-grid.cols-2 .arsenal-img-container,
+    .arsenal-grid.cols-3 .arsenal-img-container {
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .arsenal-grid.cols-2 .arsenal-img-container img,
+    .arsenal-grid.cols-3 .arsenal-img-container img {
+        object-fit: cover;
+        object-position: center top !important;
     }
 
     .view-btn {
