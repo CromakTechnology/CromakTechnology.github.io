@@ -1,4 +1,4 @@
-1.4.6 (Build 2026.11)
+1.4.7 (Build 2026.11)
 https://cromaktechnology.github.io/pt/cromak-zip.html
 https://raw.githubusercontent.com/CromakTechnology/CromakTechnology.github.io/main/projetos/software-promo/img-promo/banner-promo.jpg
 https://cromaktechnology.github.io/pt/cromak-zip.html#precos
