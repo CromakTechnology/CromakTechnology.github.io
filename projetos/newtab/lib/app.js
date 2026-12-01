@@ -1,12 +1,56 @@
-// JS DE NEW TAB (Versão Organizada e Sincronizada)
+// JS DE NEW TAB (Versão Organizada e Sincronizada com Multi-Busca)
 
 // --- VARIÁVEIS GLOBAIS E CONFIGURAÇÕES ---
 const MAX_HISTORY = 10;
 
 const engineMap = {
     'Google': 'google', 'Bing': 'bing', 'Yahoo': 'yahoo', 'DuckDuckGo': 'duckduckgo',
+    'Multi': 'multi',
     'Qwant': 'qwant', 'Amazon': 'amazon', 'Wikipedia': 'wikipedia', 'YouTube': 'youtube', 'PirateBay': 'piratebay'
 };
+
+// --- MULTI-BUSCA HELPER FUNCTIONS ---
+function getMultiEngines() {
+    try {
+        const stored = JSON.parse(localStorage.getItem('prefMultiEngines'));
+        if (Array.isArray(stored) && stored.length > 0) return stored;
+    } catch(e) {}
+    return ['Google', 'Bing'];
+}
+
+function saveMultiEngines(list) {
+    localStorage.setItem('prefMultiEngines', JSON.stringify(list));
+}
+
+function toggleMultiEngine(engineName) {
+    if (engineName === 'Multi') return getMultiEngines();
+    let list = getMultiEngines();
+    if (list.includes(engineName)) {
+        if (list.length > 1) { // Mantém pelo menos 1 motor selecionado
+            list = list.filter(item => item !== engineName);
+        }
+    } else {
+        list.push(engineName);
+    }
+    saveMultiEngines(list);
+    return list;
+}
+
+function buildSearchUrl(engineName, query) {
+    const q = encodeURIComponent(query);
+    switch (engineName) {
+        case 'Google': return `https://www.google.com/search?q=${q}`;
+        case 'Bing': return `https://www.bing.com/search?q=${q}`;
+        case 'Yahoo': return `https://search.yahoo.com/search?p=${q}`;
+        case 'DuckDuckGo': return `https://duckduckgo.com/?q=${q}`;
+        case 'Qwant': return `https://www.qwant.com/?q=${q}`;
+        case 'Amazon': return `https://www.amazon.com.br/s?k=${q}`;
+        case 'Wikipedia': return `https://pt.wikipedia.org/wiki/Special:Search?search=${q}`;
+        case 'YouTube': return `https://www.youtube.com/results?search_query=${q}`;
+        case 'PirateBay': return `https://thepiratebay.org/search.php?q=${q}`;
+        default: return `https://www.google.com/search?q=${q}`;
+    }
+}
 
 // --- HISTÓRICO DE PESQUISAS ---
 let searchHistoryData = JSON.parse(localStorage.getItem('searchHistory') || '[]');
@@ -28,21 +72,22 @@ function renderHistory(suffix) {
     searchHistoryData.forEach((item, index) => {
         const div = document.createElement('div');
         div.className = 'history-item';
-        div.innerHTML = `<span>${item.query}</span><span class="delete-item" data-index="${index}">×</span>`;
+        const engineLabel = item.engine ? ` <small style="color: #00d4ff; font-size: 10px;">[${item.engine}]</small>` : '';
+        div.innerHTML = `<span>${item.query}${engineLabel}</span><span class="delete-item" data-index="${index}">×</span>`;
         
         div.addEventListener('click', (e) => {
             if (e.target.classList.contains('delete-item')) {
                 e.stopPropagation();
                 searchHistoryData.splice(index, 1);
                 saveHistory();
-                // Atualiza o visual do histórico nas 4 telas
                 ['', '-2', '-3', '-4'].forEach(s => renderHistory(s));
             } else {
                 const searchInput = document.getElementById(`search-input${suffix}`);
                 const searchForm = document.getElementById(`search-form${suffix}`);
                 if (searchInput && searchForm) {
                     searchInput.value = item.query;
-                    searchForm.submit();
+                    // Dispara a busca (suporta Multi ou normal)
+                    executeSearch(item.query);
                 }
             }
         });
@@ -56,29 +101,50 @@ function addToHistory(query, engineName) {
     searchHistoryData.unshift({ query: query, engine: engineName, timestamp: Date.now() });
     if (searchHistoryData.length > MAX_HISTORY) searchHistoryData = searchHistoryData.slice(0, MAX_HISTORY);
     saveHistory();
-    // Atualiza o histórico nas 4 telas
     ['', '-2', '-3', '-4'].forEach(s => renderHistory(s));
+}
+
+// --- EXECUÇÃO CENTRALIZADA DE PESQUISA (SUPORTE A MULTI) ---
+function executeSearch(query) {
+    query = (query || '').trim();
+    if (!query) return;
+
+    const currentMode = localStorage.getItem('prefEngineName') || 'Google';
+
+    if (currentMode === 'Multi') {
+        const multiList = getMultiEngines();
+        addToHistory(query, 'Multi');
+        
+        // Abre todos os motores selecionados simultaneamente em novas abas
+        multiList.forEach(engName => {
+            const url = buildSearchUrl(engName, query);
+            window.open(url, '_blank');
+        });
+    } else {
+        const url = localStorage.getItem('prefEngineUrl') || 'https://www.google.com/search';
+        const param = localStorage.getItem('prefEngineParam') || 'q';
+        addToHistory(query, currentMode);
+        
+        const fullUrl = buildSearchUrl(currentMode, query);
+        window.open(fullUrl, '_blank');
+    }
 }
 
 // --- DADOS PADRÃO DOS TILES ---
 let localData = JSON.parse(localStorage.getItem('customTiles'));
-// Só usa o localStorage se ele não estiver vazio. Caso contrário, puxa dos arquivos grid.js
 let userTiles = (localData && Object.keys(localData).length > 0) ? localData : window.defaultTiles;
 
 // --- FUNÇÃO GERADORA DE TILES ---
 function renderAllTiles() {
     if (!userTiles) return;
     
-    // Percorre todas as grids (grid-1, grid-2, grid-3, grid-4)
     Object.keys(userTiles).forEach(gridId => {
         const gridContainer = document.getElementById(gridId);
         if (!gridContainer) return;
 
-        // Remove os tiles antigos antes de desenhar os novos
         const tilesAntigos = gridContainer.querySelectorAll('.tile');
         tilesAntigos.forEach(t => t.remove());
 
-        // Cria cada bloco com base no JSON
         userTiles[gridId].forEach(tileData => {
             const a = document.createElement('a');
             a.href = tileData.url;
@@ -93,14 +159,10 @@ function renderAllTiles() {
 
             a.appendChild(img);
             
-            // LÓGICA CORRIGIDA:
             const searchBox = gridContainer.querySelector('.search-metro-box');
-            
             if (searchBox) {
-                // Insere o tile DEPOIS da caixa de pesquisa (mantém o DOM limpo)
                 gridContainer.insertBefore(a, searchBox.nextSibling);
             } else {
-                // Se não tiver caixa de pesquisa, adiciona no final do container
                 gridContainer.appendChild(a);
             }
         });
@@ -109,13 +171,12 @@ function renderAllTiles() {
 
 // --- SINCRONIZAÇÃO DE BUSCADORES ---
 function applyGlobalSearchEngine() {
-    // Puxa as configurações do localStorage (ou usa Google como padrão)
     const name = localStorage.getItem('prefEngineName') || 'Google';
     const key = localStorage.getItem('prefEngineKey') || 'google';
     const url = localStorage.getItem('prefEngineUrl') || 'https://www.google.com/search';
     const param = localStorage.getItem('prefEngineParam') || 'q';
+    const multiList = getMultiEngines();
 
-    // Aplica nas 4 caixas ao mesmo tempo
     ['', '-2', '-3', '-4'].forEach(suffix => {
         const searchForm = document.getElementById(`search-form${suffix}`);
         const searchInput = document.getElementById(`search-input${suffix}`);
@@ -123,28 +184,46 @@ function applyGlobalSearchEngine() {
         const menu = document.getElementById(`engines-menu${suffix}`);
 
         if (searchForm && searchInput && currentIcon && menu) {
-            // Atualiza formulário e campo de texto
-            searchForm.setAttribute('action', url);
-            searchInput.setAttribute('name', param);
-            searchInput.placeholder = `Pesquisar no ${name}...`;
+            if (name === 'Multi') {
+                searchForm.removeAttribute('action');
+                searchInput.placeholder = `Multi-Busca (${multiList.join(', ')})...`;
+                currentIcon.src = `lib/buttons/multi.png`;
+                currentIcon.title = `Multi-Busca Simultânea: ${multiList.join(', ')}`;
+                menu.classList.add('multi-mode-open');
+            } else {
+                searchForm.setAttribute('action', url);
+                searchInput.setAttribute('name', param);
+                searchInput.placeholder = `Pesquisar no ${name}...`;
+                currentIcon.src = `lib/buttons/${key}.png`;
+                currentIcon.title = name;
+                menu.classList.remove('multi-mode-open');
+            }
             
-            // Atualiza o ícone central
-            currentIcon.src = `lib/buttons/${key}.png`;
-            
-            // Atualiza o estilo (ativo/hover) dentro do menu de opções
+            // Atualiza os ícones dentro do menu
             menu.querySelectorAll('.quick-engine').forEach(iconMenu => {
-                iconMenu.classList.remove('active');
-                iconMenu.src = `lib/buttons/${engineMap[iconMenu.getAttribute('data-name')]}.png`;
+                const engName = iconMenu.getAttribute('data-name');
+                const engKey = engineMap[engName] || (engName ? engName.toLowerCase() : 'google');
+                iconMenu.classList.remove('active', 'multi-selected');
+                iconMenu.src = `lib/buttons/${engKey}.png`;
                 
-                if (iconMenu.getAttribute('data-name') === name) {
-                    iconMenu.classList.add('active');
-                    iconMenu.src = `lib/buttons/${key}-hover.png`;
+                if (name === 'Multi') {
+                    if (engName === 'Multi') {
+                        iconMenu.classList.add('active');
+                        iconMenu.src = `lib/buttons/multi-hover.png`;
+                    } else if (multiList.includes(engName)) {
+                        iconMenu.classList.add('multi-selected');
+                        iconMenu.src = `lib/buttons/${engKey}-hover.png`;
+                    }
+                } else {
+                    if (engName === name) {
+                        iconMenu.classList.add('active');
+                        iconMenu.src = `lib/buttons/${engKey}-hover.png`;
+                    }
                 }
             });
         }
     });
 }
-
 
 // --- INICIALIZAÇÃO DE CAIXA DE PESQUISA INDIVIDUAL ---
 function initSearchBox(suffix) {
@@ -182,11 +261,9 @@ function initSearchBox(suffix) {
     });
 
     if (clearSearchBtn) {
-        // Efeito Hover Automático
         clearSearchBtn.addEventListener('mouseenter', () => clearSearchBtn.src = 'lib/buttons/clear-hover.png');
         clearSearchBtn.addEventListener('mouseleave', () => clearSearchBtn.src = 'lib/buttons/clear.png');
 
-        // Ação de Limpar
         clearSearchBtn.addEventListener('click', () => {
             searchInput.value = '';
             updateClearButton();
@@ -204,14 +281,20 @@ function initSearchBox(suffix) {
             const currentKey = localStorage.getItem('prefEngineKey') || 'google';
             currentEngineIcon.src = `lib/buttons/${currentKey}.png`;
         });
+        
+        // Clicar no ícone central também alterna para abrir o menu de motores
+        currentEngineIcon.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            enginesMenu.classList.toggle('show');
+            searchHistory.classList.remove('show');
+        });
     }
 
     if (btnConfig) {
-        // Efeito Hover Automático
         btnConfig.addEventListener('mouseenter', () => btnConfig.src = 'lib/buttons/search-config-hover.png');
         btnConfig.addEventListener('mouseleave', () => btnConfig.src = 'lib/buttons/search-config.png');
 
-        // Ação de abrir o menu
         btnConfig.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -222,47 +305,102 @@ function initSearchBox(suffix) {
 
     engineIcons.forEach(icon => {
         const engineName = icon.getAttribute('data-name');
-        const engineKey = engineMap[engineName];
+        const engineKey = engineMap[engineName] || (engineName ? engineName.toLowerCase() : 'google');
         const normalSrc = `lib/buttons/${engineKey}.png`;
         const hoverSrc = `lib/buttons/${engineKey}-hover.png`;
 
-        icon.addEventListener('mouseenter', () => { if (!icon.classList.contains('active')) icon.src = hoverSrc; });
-        icon.addEventListener('mouseleave', () => { if (!icon.classList.contains('active')) icon.src = normalSrc; });
+        icon.addEventListener('mouseenter', () => { 
+            if (!icon.classList.contains('active') && !icon.classList.contains('multi-selected')) {
+                icon.src = hoverSrc; 
+            }
+        });
+        icon.addEventListener('mouseleave', () => { 
+            if (!icon.classList.contains('active') && !icon.classList.contains('multi-selected')) {
+                icon.src = normalSrc; 
+            }
+        });
         
+        // CLIQUE NO ÍCONE DO MENU
         icon.addEventListener('click', (e) => {
             e.stopPropagation();
+            const currentMode = localStorage.getItem('prefEngineName') || 'Google';
+
+            if (engineName === 'Multi') {
+                if (currentMode === 'Multi') {
+                    // Clicar no Multi enquanto ele já está ativo desliga o Multi e volta para o Google
+                    localStorage.setItem('prefEngineName', 'Google');
+                    localStorage.setItem('prefEngineKey', 'google');
+                    localStorage.setItem('prefEngineUrl', 'https://www.google.com/search');
+                    localStorage.setItem('prefEngineParam', 'q');
+                    document.querySelectorAll('.engines-menu').forEach(m => m.classList.remove('show'));
+                } else {
+                    // Ativa o modo Multi-Busca!
+                    localStorage.setItem('prefEngineName', 'Multi');
+                    localStorage.setItem('prefEngineKey', 'multi');
+                    // Mantém o menu aberto para o usuário ver e selecionar os motores!
+                }
+                applyGlobalSearchEngine();
+            } else {
+                if (currentMode === 'Multi') {
+                    // Modo Multi ativo: clicar em um motor adiciona ou remove ele da lista de busca simultânea!
+                    toggleMultiEngine(engineName);
+                    applyGlobalSearchEngine();
+                } else {
+                    // Modo individual padrão: seleciona o motor e fecha o menu
+                    localStorage.setItem('prefEngineName', engineName);
+                    localStorage.setItem('prefEngineKey', engineKey);
+                    localStorage.setItem('prefEngineUrl', icon.getAttribute('data-url'));
+                    localStorage.setItem('prefEngineParam', icon.getAttribute('data-param'));
+                    document.querySelectorAll('.engines-menu').forEach(m => m.classList.remove('show'));
+                    applyGlobalSearchEngine();
+                }
+            }
             
-            // Salva as preferências de quem foi clicado no LocalStorage
-            localStorage.setItem('prefEngineName', engineName);
-            localStorage.setItem('prefEngineKey', engineKey);
-            localStorage.setItem('prefEngineUrl', icon.getAttribute('data-url'));
-            localStorage.setItem('prefEngineParam', icon.getAttribute('data-param'));
-            
-            // Fecha todos os menus abertos
-            document.querySelectorAll('.engines-menu').forEach(m => m.classList.remove('show'));
-            
-            // Dispara a função que atualiza as 4 caixas ao mesmo tempo
-            applyGlobalSearchEngine();
-            
-            // Efeito visual de foco
+            // Efeito visual sutil de foco no campo de pesquisa
             searchInput.style.opacity = '0';
             setTimeout(() => {
                 searchInput.style.opacity = '1';
                 searchInput.focus();
-            }, 150);
+            }, 100);
+        });
+
+        // DUPLO CLIQUE: Sai do modo Multi e seleciona este motor diretamente como único!
+        icon.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            if (engineName !== 'Multi') {
+                localStorage.setItem('prefEngineName', engineName);
+                localStorage.setItem('prefEngineKey', engineKey);
+                localStorage.setItem('prefEngineUrl', icon.getAttribute('data-url'));
+                localStorage.setItem('prefEngineParam', icon.getAttribute('data-param'));
+                document.querySelectorAll('.engines-menu').forEach(m => m.classList.remove('show'));
+                applyGlobalSearchEngine();
+                searchInput.focus();
+            }
         });
     });
 
-    searchForm.addEventListener('submit', () => {
-        // Ao submeter, envia o nome do motor atualizado salvo no localstorage
-        const currentName = localStorage.getItem('prefEngineName') || 'Google';
-        addToHistory(searchInput.value.trim(), currentName);
+    // SUBMIT DO FORMULÁRIO (ENTER OU CLIQUE EM PESQUISAR)
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Controlado via JS para abrir abas corretamente
+        const query = searchInput.value.trim();
+        if (query) {
+            executeSearch(query);
+            searchInput.value = '';
+            updateClearButton();
+        }
     });
 
     renderHistory(suffix);
     updateClearButton();
 }
 
+// Fechar menus ao clicar fora
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-metro-box')) {
+        document.querySelectorAll('.engines-menu').forEach(m => m.classList.remove('show'));
+        document.querySelectorAll('.search-history').forEach(h => h.classList.remove('show'));
+    }
+});
 
 // --- INICIALIZAÇÃO GERAL E EVENTOS GLOBAIS ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -272,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSearchBox('-3');
     initSearchBox('-4');
 
-    // Puxa do localStorage e aplica aos buscadores na hora que a página carrega
+    // Aplica configurações aos buscadores
     applyGlobalSearchEngine(); 
 	
 	renderAllTiles();
@@ -294,228 +432,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnNext) btnNext.addEventListener('click', () => { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlider(); } });
     if (btnPrev) btnPrev.addEventListener('click', () => { if (currentSlide > 0) { currentSlide--; updateSlider(); } });
 
-    // --- NOVA LÓGICA: NAVEGAÇÃO POR SCROLL (RODA DO MOUSE) ---
-    let isScrolling = false; // Trava para evitar pulos duplos
+    // --- NAVEGAÇÃO POR SCROLL (RODA DO MOUSE) ---
+    let isScrolling = false;
     
     window.addEventListener('wheel', (e) => {
-        if (isScrolling) return; // Se estiver no meio da animação, ignora o scroll
+        if (isScrolling) return;
 
-        if (e.deltaY > 0) {
-            // Rolou para baixo (Próxima tela)
+        if (e.deltaY > 0 || e.deltaX > 0) {
             if (currentSlide < totalSlides - 1) {
                 currentSlide++;
                 updateSlider();
-                isScrolling = true;
-                setTimeout(() => isScrolling = false, 500); // 500ms = tempo da sua transição CSS
+                travarScroll();
             }
-        } else if (e.deltaY < 0) {
-            // Rolou para cima (Tela anterior)
+        } else if (e.deltaY < 0 || e.deltaX < 0) {
             if (currentSlide > 0) {
                 currentSlide--;
                 updateSlider();
-                isScrolling = true;
-                setTimeout(() => isScrolling = false, 500);
+                travarScroll();
             }
         }
     });
 
-    updateSlider();
-});
-
-// --- JANELA MODAL DE CONFIGURAÇÕES GERAIS ---
-    const floatingBtn = document.getElementById('floating-config-btn');
-    const modalOverlay = document.getElementById('settings-modal');
-    const closeModalBtn = document.getElementById('close-modal');
-    const saveSettingsBtn = document.getElementById('save-settings-btn');
-    const bgColorPicker = document.getElementById('bg-color-picker');
-
-    // 1. Carrega as preferências salvas no LocalStorage quando a página abre
-    const savedBgColor = localStorage.getItem('prefBgColor');
-    if (savedBgColor) {
-        document.body.style.backgroundColor = savedBgColor;
-        if(bgColorPicker) bgColorPicker.value = savedBgColor;
-    }
-
-    if (floatingBtn && modalOverlay) {
-        // Abertura do modal agora é gerenciada pelo config.js (via menu suspenso)
-
-        // Fecha no 'X'
-        closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('show'));
-
-        // Fecha clicando fora da janela
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) modalOverlay.classList.remove('show');
-        });
-
-        // 2. Salva as preferências no LocalStorage e aplica
-        saveSettingsBtn.addEventListener('click', () => {
-            // Salva e aplica a cor
-            const newColor = bgColorPicker.value;
-            document.body.style.backgroundColor = newColor;
-            localStorage.setItem('prefBgColor', newColor);
-            
-            // Fecha a janela
-            modalOverlay.classList.remove('show');
-        });
-    }
-	
-// --- FUNÇÃO GERADORA DE TILES ---
-function renderAllTiles() {
-    if (!userTiles) return;
-    
-    Object.keys(userTiles).forEach(gridId => {
-        const gridContainer = document.getElementById(gridId);
-        if (!gridContainer) return;
-
-        const tilesAntigos = gridContainer.querySelectorAll('.tile');
-        tilesAntigos.forEach(t => t.remove());
-
-        userTiles[gridId].forEach((tileData, index) => {
-            const a = document.createElement('a');
-            a.href = tileData.url;
-            a.target = tileData.url.startsWith('http') ? '_blank' : '_self';
-            a.className = `tile ${tileData.pos}`;
-            a.style.backgroundColor = tileData.bg;
-            a.title = `Segure ALT + Clique para editar`; // Dica no mouse
-
-            const img = document.createElement('img');
-            img.src = tileData.img;
-            img.alt = tileData.title;
-            a.appendChild(img);
-            
-            // NOVO MÉTODO: ALT + CLIQUE
-            a.addEventListener('click', (e) => {
-                if (e.altKey) {
-                    e.preventDefault(); // Bloqueia a abertura do link
-                    openTileEditor(gridId, index, tileData);
-                }
-            });
-            
-            // Insere o tile no final do container
-            // Como a barra de pesquisa já foi preservada e está no topo, os tiles ficarão na ordem correta abaixo dela.
-            gridContainer.appendChild(a);
-        });
-    });
-}
-
-// --- LÓGICA DO EDITOR DE BLOCOS ---
-
-// 1. A função de abrir a janela pode ficar solta, mas ela só busca o HTML na hora do clique
-function openTileEditor(gridId, index, tileData) {
-    const tileModal = document.getElementById('tile-modal');
-    
-    document.getElementById('tile-edit-title').value = tileData.title;
-    document.getElementById('tile-edit-url').value = tileData.url;
-    document.getElementById('tile-edit-img').value = tileData.img;
-    document.getElementById('tile-edit-bg').value = tileData.bg;
-    document.getElementById('tile-edit-grid').value = gridId;
-    document.getElementById('tile-edit-index').value = index;
-    
-    tileModal.classList.add('show');
-}
-
-// 2. Os cliques de Salvar, Fechar e Upload SÓ funcionam depois que a página carregou
-document.addEventListener('DOMContentLoaded', () => {
-    const tileModal = document.getElementById('tile-modal');
-    const closeTileModalBtn = document.getElementById('close-tile-modal');
-    const saveTileBtn = document.getElementById('save-tile-btn');
-    const tileImageFile = document.getElementById('tile-image-file');
-
-    // Fechar Janela
-    if (closeTileModalBtn && tileModal) {
-        closeTileModalBtn.addEventListener('click', () => tileModal.classList.remove('show'));
-        tileModal.addEventListener('click', (e) => {
-            if (e.target === tileModal) tileModal.classList.remove('show');
-        });
-    }
-
-    // Converter Imagem do PC para Base64
-    if (tileImageFile) {
-        tileImageFile.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById('tile-edit-img').value = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-    }
-
-    // Salvar Dados
-    if (saveTileBtn) {
-        saveTileBtn.addEventListener('click', () => {
-            const gridId = document.getElementById('tile-edit-grid').value;
-            const index = document.getElementById('tile-edit-index').value;
-            
-            // Atualiza os dados na memória
-            userTiles[gridId][index].title = document.getElementById('tile-edit-title').value;
-            userTiles[gridId][index].url = document.getElementById('tile-edit-url').value;
-            userTiles[gridId][index].img = document.getElementById('tile-edit-img').value;
-            userTiles[gridId][index].bg = document.getElementById('tile-edit-bg').value;
-            
-            // Salva no HD do navegador
-            localStorage.setItem('customTiles', JSON.stringify(userTiles));
-            
-            // Redesenha a tela e fecha
-            renderAllTiles();
-            tileModal.classList.remove('show');
-        });
+    function travarScroll() {
+        isScrolling = true;
+        setTimeout(() => {
+            isScrolling = false;
+        }, 600);
     }
 });
-
-
-// ==========================================
-// FIX EXCLUSIVO PARA SAFARI (DESKTOP E MOBILE)
-// ==========================================
-(function() {
-    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-    if (isSafari) {
-        console.log('Safari Browser detectado: Aplicando correções de layout.');
-        document.documentElement.classList.add('safari-browser');
-        
-        // Injeta CSS corretivo direto no cabeçalho
-        const style = document.createElement('style');
-        style.innerHTML = `
-            /* O Safari se perde ao calcular position: absolute dentro de containers com scale().
-               O translateZ(0) força um novo contexto de empilhamento renderizado via hardware. */
-            .safari-browser .metro-inner {
-                -webkit-transform: translateZ(0);
-                transform: translateZ(0);
-            }
-            
-            /* Correção para o Flexbox do Safari que desloca as imagens dentro da grade */
-            .safari-browser .tile {
-                display: -webkit-box !important;
-                display: -webkit-flex !important;
-                display: flex !important;
-                -webkit-box-align: center !important;
-                -webkit-align-items: center !important;
-                align-items: center !important;
-                -webkit-box-pack: center !important;
-                -webkit-justify-content: center !important;
-                justify-content: center !important;
-            }
-            
-            /* Força a imagem a respeitar a caixa flex no motor do WebKit */
-            .safari-browser .tile img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                -webkit-object-fit: contain;
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Hack de Repintura: Safari muitas vezes renderiza a grade antes de processar o Zoom
-        // Isso força o motor do navegador a recalcular as posições absolutas após carregar
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.body.style.display = 'none';
-                document.body.offsetHeight; // Gatilho de Reflow (força o recálculo)
-                document.body.style.display = '';
-            }, 50);
-        });
-    }
-})();

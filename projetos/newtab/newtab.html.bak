@@ -1,0 +1,660 @@
+﻿<!--
+================================================================================
+PROPRIEDADE INTELECTUAL E LICENCIAMENTO (DUAL LICENSE)
+================================================================================
+Projeto: Cromak NewTab v1.1.3 (Interface Metro UI)
+Desenvolvido por: Cromak Technology
+Website Oficial: https://cromaktechnology.github.io
+Copyright (c) 2026 Cromak Technology. Todos os direitos reservados.
+================================================================================
+
+1. USO PESSOAL (GRATUITO): 
+   O uso pessoal, modificação e estudo do código para fins não comerciais 
+   são permitidos, desde que este cabeçalho de direitos autorais seja mantido.
+
+2. USO COMERCIAL (RESTRITO):
+   O uso deste código por empresas, agências, integração em intranets ou 
+   qualquer modificação para fins lucrativos e de revenda é ESTRITAMENTE 
+   PROIBIDO sem a aquisição prévia de uma Licença Comercial.
+
+A remoção dos créditos sem a licença adequada viola a Lei de Direitos Autorais.
+Para adquirir a licença comercial, visite nosso site oficial.
+================================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ==================================================================== -->
+    <!-- 1. CONFIGURAÃ‡Ã•ES BÃSICAS E OTIMIZAÃ‡ÃƒO (SEO)                          -->
+    <!-- ==================================================================== -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport para responsividade perfeita no celular/tablet -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#1a1a2e"> <!-- Cor da barra de status em celulares (combina com o tema dark) -->
+    
+    <!-- Título Exato do Dashboard -->
+    <title>Cromak NewTab - Dashboard Inicial</title>
+    
+    <!-- Descrição Curta (O que aparece nos buscadores) -->
+    <meta name="description" content="Dashboard inicial inteligente com estilo Metro UI. Personalize seus atalhos, gerencie tarefas e faça pesquisas rápidas diretamente do seu navegador.">
+    
+    <!-- Palavras-chave -->
+    <meta name="keywords" content="nova aba, new tab, start page, dashboard, metro ui, cromak newtab, painel de links offline, ferramenta de produtividade">
+    
+    <meta name="author" content="Cromak Technology">
+    
+    <!-- Impede que buscadores indexem versões cacheadas antigas do app -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- ==================================================================== -->
+    <!-- 2. OPEN GRAPH (COMPARTILHAMENTO WHATSAPP, FACEBOOK, LINKEDIN)        -->
+    <!-- ==================================================================== -->
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cromak NewTab">
+    <meta property="og:title" content="Cromak NewTab - Seu Novo Painel Inicial">
+    <meta property="og:description" content="Acesse uma central de atalhos personalizável estilo Metro UI, segura e com armazenamento 100% offline.">
+    
+    <!-- IMPORTANTE: Substitua a URL abaixo pelo link real onde a ferramenta roda -->
+    <meta property="og:url" content="https://cromaktechnology.github.io/newtab/newtab.html"> 
+    
+    <!-- Imagem que aparece no link do WhatsApp (URL Absoluta Obrigatória) -->
+    <meta property="og:image" content="https://cromaktechnology.github.io/images/newtab/newtab1.png">
+    <meta property="og:image:secure_url" content="https://cromaktechnology.github.io/images/newtab/newtab1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visualização da interface Metro UI do Cromak NewTab">
+
+    <!-- ==================================================================== -->
+    <!-- 3. TWITTER CARDS (COMPARTILHAMENTO NO X)                             -->
+    <!-- ==================================================================== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cromak NewTab - Painel Inicial Rápido e Seguro">
+    <meta name="twitter:description" content="Uma nova aba poderosa para o seu navegador, sem servidores terceiros e 100% customizável.">
+    <meta name="twitter:image" content="https://cromaktechnology.github.io/images/newtab/newtab1.png">
+    <meta name="twitter:image:alt" content="Interface do Cromak NewTab">
+
+    <!-- ==================================================================== -->
+    <!-- 4. PWA (APP PARA CELULARES) E FAVICONS                               -->
+    <!-- ==================================================================== -->
+    <!-- Torna o NewTab instalável como um App no celular se rodar online -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cromak NewTab">
+    
+    <!-- Seus Links Originais mantidos e otimizados -->
+    <link rel="shortcut icon" href="lib/icon/index.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="lib/icon/index.ico"> <!-- Ãcone pra iPhone se adicionado a tela inicial -->
+    
+    <link rel="stylesheet" href="lib/style.css">
+</head>
+<body>
+
+    <div class="slider-viewport">
+        <div class="slider-container">
+            
+            <!-- ========================================== -->
+            <!-- TELA 1: SEUS TILES ORIGINAIS + PESQUISA    -->
+            <!-- ========================================== -->
+            <div class="board">
+                <h1 class="board-title" id="title-1" contenteditable="true" spellcheck="false">Mais Usados</h1>
+                <div class="metro-wrapper">
+                    <!-- AQUI ENTRA O ID GRID-1 E OS TILES FORAM APAGADOS -->
+                    <div class="metro-inner" id="grid-1">
+
+                        <!-- Barra de Pesquisa (Original, na mesma posição) -->
+                        <div class="search-metro-box">
+                            <form id="search-form" action="https://www.google.com/search" method="get" target="_blank">
+                                <input type="text" name="q" id="search-input" autofocus autocomplete="off" placeholder="Pesquisar no Google...">
+                                
+                                <div class="search-controls">
+                                    <img src="lib/buttons/clear.png" id="clear-search" class="clear-search" title="Limpar pesquisa" alt="Limpar" style="display: none;">
+                                    <img src="lib/buttons/google.png" id="current-engine-icon" class="current-engine" title="Google" alt="Google">
+                                    <img src="lib/buttons/search-config.png" id="btn-config" class="icon-btn" title="Configurações" alt="Config">
+                                    <button type="submit" class="submit-btn" title="Pesquisar"></button>
+                                </div>
+                            </form>
+
+                            <!-- Menu de Histórico -->
+                            <div id="search-history" class="search-history">
+                                <div class="history-header">
+                                    <span>Pesquisas Recentes</span>
+                                    <button id="clear-history" class="clear-history">Limpar</button>
+                                </div>
+                                <div id="history-list" class="history-list"></div>
+                            </div>
+
+                            <!-- Menu de Motores -->
+                            <div id="engines-menu" class="engines-menu">
+                                <img src="lib/buttons/google.png" class="quick-engine active" title="Google" data-url="https://www.google.com/search" data-param="q" data-name="Google">
+                                <img src="lib/buttons/bing.png" class="quick-engine" title="Bing" data-url="https://www.bing.com/search" data-param="q" data-name="Bing">
+                                <img src="lib/buttons/yahoo.png" class="quick-engine" title="Yahoo" data-url="https://search.yahoo.com/search" data-param="p" data-name="Yahoo">
+                                <img src="lib/buttons/duckduckgo.png" class="quick-engine" title="DuckDuckGo" data-url="https://duckduckgo.com/" data-param="q" data-name="DuckDuckGo">
+                                <img src="lib/buttons/qwant.png" class="quick-engine" title="Qwant" data-url="https://www.qwant.com/" data-param="q" data-name="Qwant">
+								<img src="lib/buttons/amazon.png" class="quick-engine" title="Amanzon" data-url="https://www.amazon.com.br/s?k=" data-param="q" data-name="Amazon">
+                                <img src="lib/buttons/wikipedia.png" class="quick-engine" title="Wikipedia" data-url="https://pt.wikipedia.org/wiki/Special:Search" data-param="search" data-name="Wikipedia">
+                                <img src="lib/buttons/youtube.png" class="quick-engine" title="YouTube" data-url="https://www.youtube.com/results" data-param="search_query" data-name="YouTube">
+                                <img src="lib/buttons/piratebay.png" class="quick-engine" title="PirateBay" data-url="https://thepiratebay.org/search.php" data-param="q" data-name="PirateBay">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TELA 2: BLOCO 2 (MEGA, MEDIAFIRE, ETC.)    -->
+            <!-- ========================================== -->
+            <div class="board">
+                <h1 class="board-title" id="title-2" contenteditable="true" spellcheck="false">Utilitários</h1>
+                <div class="metro-wrapper">
+                    <!-- AQUI ENTRA O ID GRID-2 E OS TILES FORAM APAGADOS -->
+                    <div class="metro-inner" id="grid-2">
+                        
+                        <!-- Barra de Pesquisa (IDs alterados com sufixo -2) -->
+                        <div class="search-metro-box">
+                            <form id="search-form-2" action="https://www.google.com/search" method="get" target="_blank">
+                                <input type="text" name="q" id="search-input-2" autocomplete="off" placeholder="Pesquisar no Google...">
+                                
+                                <div class="search-controls">
+                                    <img src="lib/buttons/clear.png" id="clear-search-2" class="clear-search" title="Limpar pesquisa" alt="Limpar" style="display: none;">
+                                    <img src="lib/buttons/google.png" id="current-engine-icon-2" class="current-engine" title="Google" alt="Google">
+                                    <img src="lib/buttons/search-config.png" id="btn-config-2" class="icon-btn" title="Configurações" alt="Config">
+                                    <button type="submit" class="submit-btn" title="Pesquisar"></button>
+                                </div>
+                            </form>
+
+                            <!-- Menu de Histórico -->
+                            <div id="search-history-2" class="search-history">
+                                <div class="history-header">
+                                    <span>Pesquisas Recentes</span>
+                                    <button id="clear-history-2" class="clear-history">Limpar</button>
+                                </div>
+                                <div id="history-list-2" class="history-list"></div>
+                            </div>
+
+                            <!-- Menu de Motores -->
+                            <div id="engines-menu-2" class="engines-menu">
+                                <img src="lib/buttons/google.png" class="quick-engine active" title="Google" data-url="https://www.google.com/search" data-param="q" data-name="Google">
+                                <img src="lib/buttons/bing.png" class="quick-engine" title="Bing" data-url="https://www.bing.com/search" data-param="q" data-name="Bing">
+                                <img src="lib/buttons/yahoo.png" class="quick-engine" title="Yahoo" data-url="https://search.yahoo.com/search" data-param="p" data-name="Yahoo">
+                                <img src="lib/buttons/duckduckgo.png" class="quick-engine" title="DuckDuckGo" data-url="https://duckduckgo.com/" data-param="q" data-name="DuckDuckGo">
+                                <img src="lib/buttons/qwant.png" class="quick-engine" title="Qwant" data-url="https://www.qwant.com/" data-param="q" data-name="Qwant">
+								<img src="lib/buttons/amazon.png" class="quick-engine" title="Amanzon" data-url="https://www.amazon.com.br/s?k=" data-param="q" data-name="Amazon">
+                                <img src="lib/buttons/wikipedia.png" class="quick-engine" title="Wikipedia" data-url="https://pt.wikipedia.org/wiki/Special:Search" data-param="search" data-name="Wikipedia">
+                                <img src="lib/buttons/youtube.png" class="quick-engine" title="YouTube" data-url="https://www.youtube.com/results" data-param="search_query" data-name="YouTube">
+                                <img src="lib/buttons/piratebay.png" class="quick-engine" title="PirateBay" data-url="https://thepiratebay.org/search.php" data-param="q" data-name="PirateBay">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+			<!-- ========================================== -->
+			<!-- TELA 3: BLOCO 3 (NOTÃCIAS E CONCURSOS)     -->
+			<!-- ========================================== -->
+			<div class="board">
+				<h1 class="board-title" id="title-3" contenteditable="true" spellcheck="false">Notícias, Tempo e Concursos</h1>
+				<div class="metro-wrapper">
+					<div class="metro-inner" id="grid-3">
+						
+						<!-- Barra de Pesquisa 3 -->
+						<div class="search-metro-box">
+							<form id="search-form-3" action="https://www.google.com/search" method="get" target="_blank">
+								<input type="text" name="q" id="search-input-3" autocomplete="off" placeholder="Pesquisar no Google...">
+								<div class="search-controls">
+									<img src="lib/buttons/clear.png" id="clear-search-3" class="clear-search" title="Limpar pesquisa" alt="Limpar" style="display: none;">
+									<img src="lib/buttons/google.png" id="current-engine-icon-3" class="current-engine" title="Google" alt="Google">
+									<img src="lib/buttons/search-config.png" id="btn-config-3" class="icon-btn" title="Configurações" alt="Config">
+									<button type="submit" class="submit-btn" title="Pesquisar"></button>
+								</div>
+							</form>
+
+						<!-- Menu de Histórico -->
+						<div id="search-history-3" class="search-history">
+							<div class="history-header">
+								<span>Pesquisas Recentes</span>
+								<button id="clear-history-3" class="clear-history">Limpar</button>
+							</div>
+							<div id="history-list-3" class="history-list"></div>
+						</div>
+
+						<!-- Menu de Motores -->
+						<div id="engines-menu-3" class="engines-menu">
+							<img src="lib/buttons/google.png" class="quick-engine active" title="Google" data-url="https://www.google.com/search" data-param="q" data-name="Google">
+							<img src="lib/buttons/bing.png" class="quick-engine" title="Bing" data-url="https://www.bing.com/search" data-param="q" data-name="Bing">
+							<img src="lib/buttons/yahoo.png" class="quick-engine" title="Yahoo" data-url="https://search.yahoo.com/search" data-param="p" data-name="Yahoo">
+							<img src="lib/buttons/duckduckgo.png" class="quick-engine" title="DuckDuckGo" data-url="https://duckduckgo.com/" data-param="q" data-name="DuckDuckGo">
+							<img src="lib/buttons/qwant.png" class="quick-engine" title="Qwant" data-url="https://www.qwant.com/" data-param="q" data-name="Qwant">
+							<img src="lib/buttons/amazon.png" class="quick-engine" title="Amanzon" data-url="https://www.amazon.com.br/s?k=" data-param="q" data-name="Amazon">
+							<img src="lib/buttons/wikipedia.png" class="quick-engine" title="Wikipedia" data-url="https://pt.wikipedia.org/wiki/Special:Search" data-param="search" data-name="Wikipedia">
+							<img src="lib/buttons/youtube.png" class="quick-engine" title="YouTube" data-url="https://www.youtube.com/results" data-param="search_query" data-name="YouTube">
+							<img src="lib/buttons/piratebay.png" class="quick-engine" title="PirateBay" data-url="https://thepiratebay.org/search.php" data-param="q" data-name="PirateBay">
+						</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+            <!-- ========================================== -->
+			<!-- TELA 4: BLOCO 4 (PRODUTIVIDADE E DEV)      -->
+			<!-- ========================================== -->
+			<div class="board">
+				<h1 class="board-title" id="title-4" contenteditable="true" spellcheck="false">Produtividade e Desenvolvimento</h1>
+				<div class="metro-wrapper">
+					<div class="metro-inner" id="grid-4">
+						
+						<!-- Barra de Pesquisa (IDs alterados com sufixo -4) -->
+						<div class="search-metro-box">
+							<form id="search-form-4" action="https://www.google.com/search" method="get" target="_blank">
+								<input type="text" name="q" id="search-input-4" autocomplete="off" placeholder="Pesquisar no Google...">
+								
+								<div class="search-controls">
+									<img src="lib/buttons/clear.png" id="clear-search-4" class="clear-search" title="Limpar pesquisa" alt="Limpar" style="display: none;">
+									<img src="lib/buttons/google.png" id="current-engine-icon-4" class="current-engine" title="Google" alt="Google">
+									<img src="lib/buttons/search-config.png" id="btn-config-4" class="icon-btn" title="Configurações" alt="Config">
+									<button type="submit" class="submit-btn" title="Pesquisar"></button>
+								</div>
+							</form>
+						
+						
+						<!-- Menu de Histórico -->
+						<div id="search-history-4" class="search-history">
+							<div class="history-header">
+								<span>Pesquisas Recentes</span>
+								<button id="clear-history-4" class="clear-history">Limpar</button>
+							</div>
+							<div id="history-list-4" class="history-list"></div>
+						</div>
+						
+						<!-- Menu de Motores -->
+						<div id="engines-menu-4" class="engines-menu">
+							<img src="lib/buttons/google.png" class="quick-engine active" title="Google" data-url="https://www.google.com/search" data-param="q" data-name="Google">
+							<img src="lib/buttons/bing.png" class="quick-engine" title="Bing" data-url="https://www.bing.com/search" data-param="q" data-name="Bing">
+							<img src="lib/buttons/yahoo.png" class="quick-engine" title="Yahoo" data-url="https://search.yahoo.com/search" data-param="p" data-name="Yahoo">
+							<img src="lib/buttons/duckduckgo.png" class="quick-engine" title="DuckDuckGo" data-url="https://duckduckgo.com/" data-param="q" data-name="DuckDuckGo">
+							<img src="lib/buttons/quant.png" class="quick-engine" title="Qwant" data-url="https://www.qwant.com/" data-param="q" data-name="Qwant">
+							<img src="lib/buttons/amazon.png" class="quick-engine" title="Amanzon" data-url="https://www.amazon.com.br/s?k=" data-param="q" data-name="Amazon">
+							<img src="lib/buttons/wikipedia.png" class="quick-engine" title="Wikipedia" data-url="https://pt.wikipedia.org/wiki/Special:Search" data-param="search" data-name="Wikipedia">
+							<img src="lib/buttons/youtube.png" class="quick-engine" title="YouTube" data-url="https://www.youtube.com/results" data-param="search_query" data-name="YouTube">
+							<img src="lib/buttons/piratebay.png" class="quick-engine" title="PirateBay" data-url="https://thepiratebay.org/search.php" data-param="q" data-name="PirateBay">
+						</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+        </div>
+
+        <!-- Botões de Navegação (Setas) -->
+        <div id="btn-prev" class="nav-btn" title="Anterior"></div>
+        <div id="btn-next" class="nav-btn" title="Próximo"></div>
+    </div>
+
+    <script src="lib/grid-1.js"></script>
+    <script src="lib/grid-2.js"></script>
+    <script src="lib/grid-3.js"></script>
+    <script src="lib/grid-4.js"></script>
+    <script src="lib/app.js"></script>
+	<script src="lib/config.js"></script>
+	
+	<!-- ========================================== -->
+    <!-- WIDGET DE RELÃ“GIO (COM HOT CORNER)         -->
+    <!-- ========================================== -->
+    <div id="clock-trigger-zone" class="clock-trigger-zone">
+        
+        <!-- O indicador sutil (Aparece quando o relógio esconde) -->
+        <img src="lib/buttons/clock.png" id="clock-indicator" class="clock-indicator hidden" alt="Mostrar Relógio">
+
+        <!-- A Caixa do Relógio -->
+        <div id="metro-clock-container" class="metro-clock">
+            <div id="clock-time" class="clock-time">00:00</div>
+            <div class="clock-date-container">
+                <div id="clock-day" class="clock-day">Terça-feira</div>
+                <div id="clock-date" class="clock-date">8 de setembro</div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Script do Relógio (Coloque junto com seus outros scripts) -->
+    <script src="lib/clock.js"></script>
+	
+	<!-- ========================================== -->
+    <!-- 1. MODAL DE CONFIGURAÃ‡Ã•ES GERAIS           -->
+    <!-- ========================================== -->
+    
+    <!-- Botão da Engrenagem -->
+    <img src="lib/buttons/config.png" id="floating-config-btn" title="Menu" alt="Menu">
+
+    <!-- Menu Suspenso (Configuração e Sobre) -->
+    <div id="config-dropdown" class="config-menu">
+        <div id="open-prefs" class="config-menu-item">Preferências</div>
+        <div id="open-help" class="config-menu-item">Ajuda</div>
+        <div id="open-about" class="config-menu-item">Sobre</div>
+    </div>
+
+    <!-- Janela de Preferências -->
+        <!-- MODAL DA GALERIA -->
+    <div id="gallery-modal" class="modal-overlay" style="z-index: 2000;">
+        <div class="modal-content settings-window" style="width: 80% !important; max-width: 800px; padding: 0;">
+            <div class="modal-header">
+                <h2>Galeria de Wallpapers</h2>
+                <span id="close-gallery-modal" class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 20px; overflow-y: auto; max-height: 70vh;">
+                <div id="wallpaper-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content settings-window" style="width: 620px !important; height: 550px;">
+            <div class="modal-header">
+                <h2>Preferências</h2>
+                <span id="close-modal" class="close-btn">&times;</span>
+            </div>
+            
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tab-geral">Geral</button>
+                <button class="tab-btn" data-tab="tab-aparencia">Aparência</button>
+                <button class="tab-btn" data-tab="tab-widget">Widgets</button>
+            </div>
+
+            <div class="modal-body" style="padding: 15px; flex: 1; overflow-y: auto;">
+                <!-- ABA GERAL -->
+                <div id="tab-geral" class="tab-content active">
+                    <fieldset class="settings-groupbox">
+                        <legend class="settings-legend">Sistema</legend>
+                        <div class="config-group">
+                            <label>Idioma:</label>
+                            <select style="width: 200px; padding: 5px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px;">
+                                <option>Português (Brasil)</option>
+                            </select>
+                        </div>
+                        <div class="config-group" style="margin-top: 15px; text-align: center;">
+                            <button id="btn-how-to-homepage" class="browse-btn" style="background: #2b2b3c; width: 100%; max-width: 300px; padding: 8px;">Como definir como página inicial</button>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="settings-groupbox">
+                        <legend class="settings-legend">Backup e Restauração</legend>
+                        <div style="display: flex; justify-content: center; gap: 10px;">
+                            <button id="export-backup-btn" class="browse-btn" style="background: #0071b9;">Exportar Backup</button>
+                            <label for="import-backup-file" class="browse-btn" style="background: #0071b9;">Importar Backup</label>
+                            <input type="file" id="import-backup-file" accept=".json" style="display: none;">
+                            <button id="reset-settings-btn" class="browse-btn" style="background: #cc0000;">Redefinir Padrões</button>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- ABA APARÊNCIA -->
+                <div id="tab-aparencia" class="tab-content">
+                    <fieldset class="settings-groupbox">
+                        <legend class="settings-legend">Fundo</legend>
+                        <div class="config-group" style="margin-bottom: 15px;">
+                            <label for="bg-color-picker">Cor do plano de fundo:</label>
+                            <input type="color" id="bg-color-picker" value="#1a1a2e">
+                        </div>
+                        <div class="config-group" style="align-items: flex-start; margin-bottom: 15px;">
+                            <label style="margin-top: 8px; white-space: nowrap;">Imagem de fundo:</label>
+                            <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; margin-left: 20px;">
+                                <input type="text" id="bg-image-url" placeholder="URL ou base64..." style="width: 100%; box-sizing: border-box; padding: 7px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; outline: none; font-size: 13px;">
+                                <div style="display: flex; gap: 8px;">
+                                    <button id="open-gallery-btn" class="browse-btn" style="background: #0071b9; flex: 1; padding: 6px 0;">Abrir Galeria</button>
+                                    <label for="bg-image-file" class="browse-btn" style="background: #4a4a5a; flex: 1; text-align: center; padding: 6px 0; border: 1px solid rgba(255,255,255,0.2);">Computador</label>
+                                    <input type="file" id="bg-image-file" accept="image/*" style="display: none;">
+                                    <button id="clear-bg-btn" class="browse-btn" style="background: #a00; flex: 1; padding: 6px 0;">Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="settings-groupbox">
+                        <legend class="settings-legend">Painéis</legend>
+                        <div class="config-group" style="margin-bottom: 15px;">
+                            <label for="panel-color-picker">Cor dos painéis:</label>
+                            <input type="color" id="panel-color-picker" value="#ffffff">
+                        </div>
+                        <div class="config-group" style="margin-bottom: 15px;">
+                            <label for="panel-opacity">Transparência da interface:</label>
+                            <input type="range" id="panel-opacity" min="0" max="1" step="0.1" value="0.2">
+                        </div>
+                        <div class="config-group">
+                            <label for="ui-zoom">Zoom da interface:</label>
+                            <input type="range" id="ui-zoom" min="0.5" max="1.5" step="0.05" value="1.0">
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- ABA WIDGETS -->
+                <div id="tab-widget" class="tab-content">
+                    <fieldset class="settings-groupbox">
+                        <legend class="settings-legend">Relógio & Clima</legend>
+                        <div class="config-group">
+                            <label for="clock-timeout">Ocultar Relógio após:</label>
+                            <select id="clock-timeout" style="width: 150px; padding: 5px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; outline: none;">
+                                <option value="5000">5 segundos</option>
+                                <option value="10000">10 segundos</option>
+                                <option value="15000">15 segundos</option>
+                                <option value="never">Nunca ocultar</option>
+                            </select>
+                        </div>
+                        <div class="config-group">
+                            <label for="weather-city">Cidade (Clima):</label>
+                            <input type="text" id="weather-city" placeholder="Ex: São Paulo" style="width: 150px; padding: 5px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; outline: none;">
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <span class="copyright">&copy; 2026 - Cromak Technology. Todos os direitos reservados.</span>
+                <button id="save-settings-btn" class="save-btn">Salvar e Aplicar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MODAL DE EDIÇÃO DE BLOCO (TILE)         -->
+    <!-- ========================================== -->
+    <div id="tile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Bloco</h2>
+                <span id="close-tile-modal" class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="config-group">
+                    <label for="tile-edit-title">Título:</label>
+                    <input type="text" id="tile-edit-title">
+                </div>
+                <div class="config-group">
+                    <label for="tile-edit-url">Link (URL):</label>
+                    <input type="text" id="tile-edit-url">
+                </div>
+                <div class="config-group">
+                    <label>Imagem do Bloco:</label>
+                    <div class="input-row">
+                        <input type="text" id="tile-edit-img" style="width: 150px;">
+                        <label for="tile-image-file" class="browse-btn">Procurar</label>
+                        <input type="file" id="tile-image-file" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label for="tile-edit-bg">Cor de Fundo:</label>
+                    <input type="color" id="tile-edit-bg">
+                </div>
+                <input type="hidden" id="tile-edit-grid">
+                <input type="hidden" id="tile-edit-index">
+            </div>
+            <div class="modal-footer">
+                <button id="save-tile-btn" class="save-btn">Salvar Bloco</button>
+            </div>
+        </div>
+    </div>
+	
+	<!-- ========================================== -->
+    <!-- 3. NOVA JANELA SOBRE (CROMAK TECHNOLOGY)   -->
+    <!-- ========================================== -->
+    <div id="about-modal" class="modal-overlay">
+        <div class="modal-content about-window">
+            <div class="modal-header">
+                <h2>Sobre o Software</h2>
+                <span id="close-about-modal" class="close-btn">&times;</span>
+            </div>
+            
+            <div class="modal-body about-body">
+                <!-- Ãcone do Software -->
+                <img src="lib/icon/index.ico" alt="Cromak NewTab Icon" class="about-icon">
+                
+                <!-- Títulos -->
+                <h3 class="about-title">Cromak NewTab v1.1.3</h3>
+                <span class="about-subtitle">Interface Metro UI</span>
+
+                <!-- Descrição -->
+                <p class="about-desc">
+                    Um painel de atalhos inteligente e totalmente customizável, projetado para otimizar seu fluxo de trabalho diário com um design modular e fluido.
+                </p>
+
+                <!-- Informações do Proprietário -->
+                <div class="about-brand">
+                    <strong>Desenvolvedor:</strong> Cromak Technology<br>
+                    <span style="color: #aaa;">Forjando Ferramentas de Alta Performance.</span>
+                </div>
+
+                <!-- Botão de Suporte -->
+                                <!-- Botões Novos -->
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 15px;">
+                    <a href="https://link.mercadopago.com.br/cromaktechnology" target="_blank" class="support-btn" style="background: #009ee3;">Doar para o Projeto</a>
+                    <a href="https://cromaktechnology.github.io/pt/new-tab-service.html" target="_blank" class="support-btn" style="background: #00aef0;">Atualizar</a>
+                    <a href="https://cromaktechnology.github.io/pt/suporte.html" target="_blank" class="support-btn" style="background: #333;">Suporte</a>
+                </div>
+                
+                <div style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; font-size: 13px; width: 100%;">
+                    <a href="#" class="open-text-modal" data-file="EULA.txt" style="color: #00aef0; text-decoration: none;">EULA</a>
+                    <a href="#" class="open-text-modal" data-file="privacy.txt" style="color: #00aef0; text-decoration: none;">Privacidade</a>
+                    <a href="#" class="open-text-modal" data-file="ReadMe.txt" style="color: #00aef0; text-decoration: none;">Leia-Me</a>
+                </div>
+            </div>
+            
+            <!-- Rodapé / Copyright -->
+            <div class="modal-footer about-footer">
+                &copy; 2026 - Cromak Technology. Todos os direitos reservados.
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========================================== -->
+    <!-- 4. MODAL DE BEM-VINDO (ONBOARDING)         -->
+    <!-- ========================================== -->
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal-content settings-window" style="max-width: 500px;">
+            <div class="modal-header" style="background: rgba(0, 174, 240, 0.2);">
+                <h2>Bem-vindo ao Cromak NewTab v1.1.3!</h2>
+                <span id="close-welcome-btn" class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: #ddd; font-size: 15px; margin-bottom: 15px; line-height: 1.5;">
+                    Sua nova central de produtividade está pronta! Aqui estão algumas dicas rápidas para você personalizar sua página:
+                </p>
+                <div style="background: rgba(0, 174, 240, 0.1); border-left: 3px solid #00aef0; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+                    <strong style="color: #00aef0; font-size: 14px;">🚀 Novidades da v1.1.3:</strong>
+                    <p style="color: #bbb; font-size: 13px; margin-top: 5px; line-height: 1.4;">Widget de Clima dinâmico na tela, Temporizador para ocultar o relógio, Galeria de Wallpapers com Inteligência Artificial e um novo painel de Preferências profissional com sistema de Abas.</p>
+                </div>
+                <ul style="color: #aaa; padding-left: 20px; line-height: 1.6; margin-bottom: 20px; font-size: 14px;">
+                    <li style="margin-bottom: 8px;"><strong>Editar Blocos:</strong> Segure a tecla <kbd>ALT</kbd> e dê um Clique em qualquer bloco.</li>
+                    <li style="margin-bottom: 8px;"><strong>Mudar Nomes:</strong> Clique diretamente nos títulos (ex: "Mais Usados") para digitar.</li>
+                    <li style="margin-bottom: 8px;"><strong>Mudar Fundo e Cores:</strong> Clique no botão de Configurações no canto da tela.</li>
+                    <li><strong>Dúvidas?</strong> Clique no botão <strong style="color:#00aef0;">Ajuda</strong> no menu de configurações!</li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+                    <input type="checkbox" id="dont-show-welcome" style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="dont-show-welcome" style="color: #bbb; cursor: pointer; font-size: 14px;">Não mostrar novamente na próxima utilização</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="start-welcome-btn" class="save-btn" style="width: 100%; font-size: 16px; padding: 10px;">Começar!</button>
+            </div>
+        </div>
+    </div>
+	
+    <!-- ========================================== -->
+        <!-- ========================================== -->
+        <!-- ========================================== -->
+    <!-- 5. MODAL DE AJUDA                          -->
+    <!-- ========================================== -->
+    <div id="help-modal" class="modal-overlay">
+        <div class="modal-content settings-window" style="max-width: 650px;">
+            <div class="modal-header">
+                <h2>Central de Ajuda</h2>
+                <span id="close-help-modal" class="close-btn">&times;</span>
+            </div>
+            
+            <div style="padding: 15px 20px 0;">
+                <input type="text" id="help-search" placeholder="Pesquisar tópico (ex: fundo, bloco)..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: #fff; font-size: 14px; outline: none;">
+            </div>
+
+            <div class="modal-body" style="gap: 20px; max-height: 60vh; overflow-y: auto; padding-right: 10px; margin-top: 10px;">
+                <h3 style="color: #00aef0; margin-bottom: 10px; font-weight: 400;" class="help-section-title">Como personalizar sua página</h3>
+                
+                <div class="config-group help-topic" style="flex-direction: column; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                    <strong style="color: #fff; font-size: 15px;">1. Modificar Blocos (Atalhos)</strong>
+                    <p style="color: #aaa; margin-top: 5px; line-height: 1.5;">Segure a tecla <strong>ALT</strong> e dê um <strong>Clique</strong> sobre qualquer bloco para abrir o editor. Lá você pode trocar o nome, a imagem, o link e a cor de fundo do bloco.</p>
+                    <img src="https://cromaktechnology.github.io/images/newtab/newtab2.png" alt="Editar Bloco" style="max-width: 400px; width: 100%; height: auto; border-radius: 8px; margin: 15px auto 0; display: block; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                </div>
+                
+                <div class="config-group help-topic" style="flex-direction: column; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                    <strong style="color: #fff; font-size: 15px;">2. Alterar Nomes (Títulos Principais)</strong>
+                    <p style="color: #aaa; margin-top: 5px; line-height: 1.5;">Basta clicar diretamente sobre qualquer título grande (ex: "Mais Usados") para editar o texto. Aperte Enter para salvar.</p>
+                    <img src="https://cromaktechnology.github.io/images/newtab/newtab4.png" alt="Editar Título" style="max-width: 400px; width: 100%; height: auto; border-radius: 8px; margin: 15px auto 0; display: block; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                </div>
+                
+                <div class="config-group help-topic" style="flex-direction: column; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                    <strong style="color: #fff; font-size: 15px;">3. Alterar Imagem e Cor de Fundo</strong>
+                    <p style="color: #aaa; margin-top: 5px; line-height: 1.5;">Clique no botão de <strong>Configurações (Engrenagem)</strong> no canto inferior direito e acesse <strong>Preferências</strong>. Você pode enviar uma imagem do seu computador ou colar a URL de uma imagem da internet.</p>
+                    <img src="https://cromaktechnology.github.io/images/newtab/newtab3.png" alt="Preferências" style="max-width: 400px; width: 100%; height: auto; border-radius: 8px; margin: 15px auto 0; display: block; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                </div>
+                
+                <div class="config-group help-topic" style="flex-direction: column; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                    <strong style="color: #fff; font-size: 15px;">4. Mudar o Mecanismo de Busca</strong>
+                    <p style="color: #aaa; margin-top: 5px; line-height: 1.5;">Na barra de pesquisa, clique no pequeno ícone de engrenagem para revelar o menu e escolher entre Google, Bing, YouTube e muitos outros.</p>
+                    <img src="https://cromaktechnology.github.io/images/newtab/newtab5.png" alt="Mecanismo de Busca" style="max-width: 400px; width: 100%; height: auto; border-radius: 8px; margin: 15px auto 0; display: block; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                </div>
+
+                <h3 style="color: #00aef0; margin-bottom: 5px; font-weight: 400; margin-top: 10px;" class="help-section-title">Suporte e Contato</h3>
+                <p style="color: #aaa; line-height: 1.5; margin-bottom: 10px;" class="help-topic">Para relatar problemas, solicitar novos recursos ou obter suporte técnico avançado, visite nossa página oficial.</p>
+                <a href="https://cromaktechnology.github.io/pt/new-tab-service.html" target="_blank" class="save-btn help-topic" style="text-decoration: none; display: inline-block; text-align: center; width: 100%; padding: 12px 0; font-size: 15px; background: #d83b01;">Acessar Suporte Técnico</a>
+            </div>
+            
+            <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="copyright">&copy; 2026 - Cromak Technology. Todos os direitos reservados.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE TEXTO (EULA/PRIVACIDADE)          -->
+    <!-- ========================================== -->
+    <div id="text-modal" class="modal-overlay">
+        <div class="modal-content settings-window" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="text-modal-title">Documento</h2>
+                <span id="close-text-modal" class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <pre id="text-modal-body" style="white-space: pre-wrap; font-family: monospace; font-size: 13px; color: #ccc; max-height: 60vh; overflow-y: auto; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 6px;"></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

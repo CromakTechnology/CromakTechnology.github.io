@@ -278,20 +278,25 @@
         });
     }
 
-    // --- 3.5 MODAL DE BEM-VINDO (ONBOARDING) ---
+    // --- 3.5 MODAL DE BEM-VINDO (ONBOARDING E NOVIDADES POR VERSÃO) ---
+    const CURRENT_NEWTAB_VERSION = '1.1.4';
     const welcomeModal = document.getElementById('welcome-modal');
     const closeWelcomeBtn = document.getElementById('close-welcome-btn');
     const startWelcomeBtn = document.getElementById('start-welcome-btn');
     const dontShowWelcome = document.getElementById('dont-show-welcome');
+    const openChangelogBtn = document.getElementById('open-changelog-btn');
 
     if (welcomeModal) {
-        const hideWelcome = localStorage.getItem('hideWelcome');
-        if (!hideWelcome) {
-            setTimeout(() => welcomeModal.classList.add('show'), 500); // Exibe com leve atraso
+        const dismissedVersion = localStorage.getItem('hideWelcomeVersion');
+        // Exibe automaticamente sempre que houver uma nova versão, mesmo para quem marcou "não mostrar" em versões anteriores
+        if (dismissedVersion !== CURRENT_NEWTAB_VERSION) {
+            if (dontShowWelcome) dontShowWelcome.checked = false;
+            setTimeout(() => welcomeModal.classList.add('show'), 500);
         }
 
         function closeWelcome() {
             if (dontShowWelcome && dontShowWelcome.checked) {
+                localStorage.setItem('hideWelcomeVersion', CURRENT_NEWTAB_VERSION);
                 localStorage.setItem('hideWelcome', 'true');
             }
             welcomeModal.classList.remove('show');
@@ -303,6 +308,18 @@
         welcomeModal.addEventListener('click', (e) => {
             if (e.target === welcomeModal) closeWelcome();
         });
+
+        // Permite reabrir as novidades pelo modal Sobre
+        if (openChangelogBtn) {
+            openChangelogBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (aboutModal) aboutModal.classList.remove('show');
+                if (dontShowWelcome) {
+                    dontShowWelcome.checked = (localStorage.getItem('hideWelcomeVersion') === CURRENT_NEWTAB_VERSION);
+                }
+                welcomeModal.classList.add('show');
+            });
+        }
     }
 
 
