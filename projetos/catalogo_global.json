@@ -1,0 +1,57 @@
+{
+  "site_root": "https://cromaktechnology.github.io/",
+  "banners_rotativos": [
+    {
+      "imagem": "https://cromaktechnology.github.io/images/ponto-escala-engine/ponto-escala-hero.jpg",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "imagem": "https://cromaktechnology.github.io/images/holerite-engine/holerite-engine-hero.jpg",
+      "url": "https://cromaktechnology.github.io/"
+    }
+  ],
+  "produtos": [
+    {
+      "slug": "cromak-ponto-escala-engine",
+      "nome": "Ponto & Escala Engine",
+      "categoria": "RH & Ponto",
+      "descricao": "Controle de ponto CLT, escalas 5x2/6x1/12x36, crachás CR80 com foto e espelho PDF/Excel.",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-holerite-engine",
+      "nome": "Holerite Engine PRO",
+      "categoria": "RH & Folha",
+      "descricao": "Cálculo automático de folha salarial CLT, INSS/IRRF/FGTS e holerites em PDF e Excel.",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-commerce-360",
+      "nome": "Commerce 360 ERP",
+      "categoria": "Comércio & PDV",
+      "descricao": "Gestão completa de vendas, estoque, financeiro, funcionários e PDV.",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-lgpd-pdf-redactor",
+      "nome": "LGPD PDF Redactor",
+      "categoria": "Privacidade",
+      "descricao": "Tarjamento e anonimização irreversível de dados sensíveis em documentos PDF.",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-install-protector",
+      "nome": "Install Protector",
+      "categoria": "Segurança",
+      "descricao": "Proteção contra instalações indesejadas e controle corporativo de aplicativos.",
+      "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-deepclean-suite",
+      "nome": "DeepClean Suite",
+      "categoria": "Otimização",
+      "descricao": "Limpeza profunda, otimização de inicialização e manutenção avançada do Windows.",
+      "url": "https://cromaktechnology.github.io/"
+    }
+  ]
+}

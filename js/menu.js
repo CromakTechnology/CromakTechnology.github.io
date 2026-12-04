@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", function() {
             "sitemap": "Mapa do Site",
             "rights": "Cromak Technology. Todos os direitos reservados.",
             // Categorias de Produtos
+            "cat_business": "Empresarial & RH",
+            "cat_privacy": "Privacidade & Dados",
             "cat_security": "Segurança & Rede",
             "cat_dev": "Desenvolvimento",
             "cat_utils": "Utilitários",
@@ -59,6 +61,8 @@ document.addEventListener("DOMContentLoaded", function() {
             "sitemap": "Site Map",
             "rights": "Cromak Technology. All rights reserved.",
             // Categorias de Produtos
+            "cat_business": "Business & HR",
+            "cat_privacy": "Privacy & Data",
             "cat_security": "Security & Network",
             "cat_dev": "Development",
             "cat_utils": "Utilities",
@@ -94,6 +98,26 @@ document.addEventListener("DOMContentLoaded", function() {
                         <button class="dropbtn">${t.products}</button>
                         <div class="dropdown-content">
                             
+                            <!-- Submenu: Empresarial & RH -->
+                            <div class="dropdown-submenu">
+                                <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
+                                <div class="submenu-content">
+                                    <a href="ponto-escala-engine.html">Ponto &amp; Escala Engine</a>
+                                    <a href="holerite-engine.html">Holerite Engine</a>
+                                </div>
+                            </div>
+
+                            <!-- Submenu: Privacidade & Dados -->
+                            <div class="dropdown-submenu">
+                                <a href="#" class="submenu-btn">${t.cat_privacy} <span>▸</span></a>
+                                <div class="submenu-content">
+                                    <a href="lgpd-pdf-redactor.html">LGPD PDF Redactor</a>
+                                    <a href="metadata_remover.html">Metadata Remover</a>
+                                    <a href="password_guard.html">Password Guard</a>
+                                    <a href="smart-crypt.html">Smart Crypt</a>
+                                </div>
+                            </div>
+
                             <!-- Submenu: Segurança & Rede -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_security} <span>▸</span></a>
@@ -102,11 +126,8 @@ document.addEventListener("DOMContentLoaded", function() {
                                     <a href="forensics.html">Forensics Security</a>
                                     <a href="install-protector.html">Install Protector</a>
                                     <a href="instant-rollback.html">Instant Rollback</a>
-                                    <a href="metadata_remover.html">Metadata Remover</a>
                                     <a href="network-fix.html">Network Fix</a>
-                                    <a href="password_guard.html">Password Guard</a>
                                     <a href="silent-observer.html">Silent Observer</a>
-                                    <a href="smart-crypt.html">Smart Crypt</a>
                                     <a href="syslock.html">SysLock</a>
                                     <a href="update-guardian.html">Update Guardian</a>
                                 </div>
@@ -146,7 +167,6 @@ document.addEventListener("DOMContentLoaded", function() {
                                     <a href="converter.html">Universal Converter</a>
                                     <a href="dock.html">Dock</a>
                                     <a href="file-finder.html">File Finder</a>
-                                    <a href="holerite-engine.html">Holerite Engine</a>
                                     <a href="new-tab-service.html">NewTab</a>
                                     <a href="png_to_ico_converter.html">PNG To ICO Converter</a>
                                     <a href="photoviewer.html">Photo Viewer</a>
@@ -251,6 +271,8 @@ document.addEventListener("DOMContentLoaded", function() {
             
             <div class="cromak-search-categories" id="searchCategories">
                 <button class="cromak-search-pill active" data-category="all">${t.search_all}</button>
+                <button class="cromak-search-pill" data-category="business">${t.cat_business}</button>
+                <button class="cromak-search-pill" data-category="privacy">${t.cat_privacy}</button>
                 <button class="cromak-search-pill" data-category="security">${t.cat_security}</button>
                 <button class="cromak-search-pill" data-category="optimization">${t.cat_optimization}</button>
                 <button class="cromak-search-pill" data-category="accessibility">${t.cat_accessibility}</button>
@@ -303,9 +325,9 @@ document.addEventListener("DOMContentLoaded", function() {
         },
         {
             file: "smart-crypt.html",
-            category: "security",
-            categoryName: t.cat_security,
-            badgeClass: "cromak-badge-security",
+            category: "privacy",
+            categoryName: t.cat_privacy,
+            badgeClass: "cromak-badge-privacy",
             badge: "AES-256-GCM",
             name: "Cromak Smart Crypt",
             desc: lang === "pt"
@@ -375,9 +397,9 @@ document.addEventListener("DOMContentLoaded", function() {
         },
         {
             file: "metadata_remover.html",
-            category: "security",
-            categoryName: t.cat_security,
-            badgeClass: "cromak-badge-security",
+            category: "privacy",
+            categoryName: t.cat_privacy,
+            badgeClass: "cromak-badge-privacy",
             badge: "Anti-Forense",
             name: "Cromak Metadata Remover",
             desc: lang === "pt"
@@ -399,9 +421,9 @@ document.addEventListener("DOMContentLoaded", function() {
         },
         {
             file: "password_guard.html",
-            category: "security",
-            categoryName: t.cat_security,
-            badgeClass: "cromak-badge-security",
+            category: "privacy",
+            categoryName: t.cat_privacy,
+            badgeClass: "cromak-badge-privacy",
             badge: "Cofre Offline",
             name: "Cromak Password Guard",
             desc: lang === "pt"
@@ -506,10 +528,34 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "file finder buscador localizar arquivos pdf docx xlsx duplicados sha256 renomear lote espaco disco regex"
         },
         {
+            file: "lgpd-pdf-redactor.html",
+            category: "privacy",
+            categoryName: t.cat_privacy,
+            badgeClass: "cromak-badge-privacy",
+            badge: lang === "pt" ? "Gratuito / Privacidade LGPD" : "Free / LGPD Privacy",
+            name: "Cromak LGPD PDF Redactor",
+            desc: lang === "pt"
+                ? "100% gratuito. Tarjamento irreversível de CPF, CNPJ, RG e termos em PDFs com limpeza forense de metadados e auditoria SHA-256."
+                : "100% freeware. Irreversible PDF redaction of sensitive personal data, forensic metadata cleanup, and SHA-256 audit log.",
+            keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
+        },
+        {
+            file: "ponto-escala-engine.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Ponto CLT / Escalas & Crachás" : "Time & Shift / Badges",
+            name: "Cromak Ponto & Escala Engine",
+            desc: lang === "pt"
+                ? "Controle de ponto CLT offline com escalas 5x2/6x1/12x36, Quiosque USB, Control iD/AFD, folha PDF/Excel e 9 modelos de crachás com foto."
+                : "Offline CLT time & shift engine with 5x2/6x1/12x36 schedules, USB kiosk, Control iD/AFD sync, PDF/Excel sheets, and 9 ID badge templates.",
+            keywords: "ponto escala engine clt afd control id cracha folha ponto 5x2 6x1 12x36 banco horas commerce 360"
+        },
+        {
             file: "holerite-engine.html",
-            category: "utils",
-            categoryName: t.cat_utils,
-            badgeClass: "cromak-badge-utils",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
             badge: lang === "pt" ? "Folha CLT / PDF & Excel" : "CLT Payroll / PDF & Excel",
             name: "Cromak Holerite Engine",
             desc: lang === "pt"
@@ -825,10 +871,10 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html"];
+    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html"];
 
     if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
-        exibirAvisoIdiomaExclusivoPT();
+        exibirAvisoIdiomaExclusivoPT(paginaAtual);
         return;
     }
 
@@ -836,11 +882,17 @@ function mudarIdioma(lang, event) {
     window.location.href = "../" + lang + "/" + paginaAtual;
 }
 
-function exibirAvisoIdiomaExclusivoPT() {
+function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
     var existente = document.getElementById("cromak-lang-notice-modal");
     if (existente) {
-        existente.style.display = "flex";
-        return;
+        existente.remove();
+    }
+
+    var texto = 'O <strong style="color:#fff;">Cromak Holerite Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT, INSS, IRRF e FGTS</strong>), por isso não está disponível na versão em inglês.';
+    if (paginaAtual === "ponto-escala-engine.html") {
+        texto = 'O <strong style="color:#fff;">Cromak Ponto &amp; Escala Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT e Portaria 671 MTE</strong>), por isso esta página está disponível apenas em Português.';
+    } else if (paginaAtual === "lgpd-pdf-redactor.html") {
+        texto = 'O <strong style="color:#fff;">Cromak LGPD PDF Redactor</strong> foi projetado especificamente para a legislação brasileira (<strong style="color:#fb7185;">LGPD — Lei nº 13.709/2018</strong>), por isso esta página está disponível apenas em Português.';
     }
 
     var overlay = document.createElement("div");
@@ -854,7 +906,7 @@ function exibirAvisoIdiomaExclusivoPT() {
             </div>
             <h3 style="margin:0 0 10px;font-size:1.2rem;color:#ffffff;">Disponível apenas em Português (PT-BR)</h3>
             <p style="margin:0 0 20px;font-size:0.95rem;line-height:1.6;color:#94a3b8;">
-                O <strong style="color:#fff;">Cromak Holerite Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT, INSS, IRRF e FGTS</strong>), por isso não está disponível na versão em inglês.
+                ${texto}
             </p>
             <button type="button" id="cromak-lang-notice-ok" style="background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(244,63,94,0.35);">
                 Entendi
