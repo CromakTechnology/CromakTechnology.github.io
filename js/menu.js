@@ -102,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
                                 <div class="submenu-content">
+                                    <a href="sst-epi-control.html">SST &amp; EPI Control</a>
                                     <a href="ponto-escala-engine.html">Ponto &amp; Escala Engine</a>
                                     <a href="holerite-engine.html">Holerite Engine</a>
                                 </div>
@@ -540,6 +541,18 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
         },
         {
+            file: "sst-epi-control.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "NR-6 / ASO / NF-e XML" : "PPE / OHS / NF-e",
+            name: "Cromak SST & EPI Control",
+            desc: lang === "pt"
+                ? "Gestão completa de NR-6, CA, ASO/NR-7, importação NF-e XML, bip de crachá/EAN para 4.000+ colaboradores, assinatura em tela e Ficha EPI PDF A4."
+                : "Full OHS & PPE management (NR-6/NR-7), NF-e XML import, badge/barcode scanner for 4,000+ workers, screen signature, and A4 PDF reports.",
+            keywords: "sst epi control nr6 nr7 aso ca nfe xml ficha epi dossie fiscalizacao bip cracha"
+        },
+        {
             file: "ponto-escala-engine.html",
             category: "business",
             categoryName: t.cat_business,
@@ -871,7 +884,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html"];
+    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html"];
 
     if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
         exibirAvisoIdiomaExclusivoPT(paginaAtual);
@@ -893,6 +906,8 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         texto = 'O <strong style="color:#fff;">Cromak Ponto &amp; Escala Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT e Portaria 671 MTE</strong>), por isso esta página está disponível apenas em Português.';
     } else if (paginaAtual === "lgpd-pdf-redactor.html") {
         texto = 'O <strong style="color:#fff;">Cromak LGPD PDF Redactor</strong> foi projetado especificamente para a legislação brasileira (<strong style="color:#fb7185;">LGPD — Lei nº 13.709/2018</strong>), por isso esta página está disponível apenas em Português.';
+    } else if (paginaAtual === "sst-epi-control.html") {
+        texto = 'O <strong style="color:#fff;">Cromak SST &amp; EPI Control</strong> segue exclusivamente as Normas Regulamentadoras do Brasil (<strong style="color:#a78bfa;">NR-1, NR-6, NR-7 e eSocial</strong>), por isso esta página está disponível apenas em Português.';
     }
 
     var overlay = document.createElement("div");
