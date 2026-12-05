@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- METADADOS DE SEO PRIMÁRIOS -->
+    <title>Acerto de Viagem, Frete, Comissões &amp; Consumo km/L | Acerto de Viagem v1.0.0</title>
+    <meta name="description" content="Baixe o Acerto de Viagem v1.0.0 para Windows: cálculo exato de comissão (% bruto, % líquido, fixo, R$/t, R$/km, agregado), despesas diesel/pedágio pela matriz Responsável x Pago Por, adiantamentos, lacre SHA-256, Recibo PDF A4, gráficos e Retenção LGPD.">
+    <meta name="keywords" content="acerto de viagem frete, comissao motorista, controle diesel frota, recibo acerto pdf, software transportadora offline windows, saldo motorista">
+    <meta name="author" content="Cromak Technology">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="application-name" content="Acerto de Viagem">
+    <meta name="theme-color" content="#0d1117">
+
+    <!-- CANONICAL & IDIOMAS -->
+    <link rel="canonical" href="https://cromaktechnology.github.io/pt/acerto-viagem.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://cromaktechnology.github.io/pt/acerto-viagem.html">
+    <link rel="alternate" hreflang="x-default" href="https://cromaktechnology.github.io/pt/acerto-viagem.html">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cromak Technology">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Acerto de Viagem v1.0.0 | Frete, Despesas &amp; Comissões">
+    <meta property="og:description" content="Motor determinístico de acerto de viagem, matriz Responsável x Pago Por, vales, consumo km/L, Recibo PDF A4 com lacre SHA-256 e Excel.">
+    <meta property="og:image" content="https://cromaktechnology.github.io/images/acerto-viagem/avf_dashboard.png">
+    <meta property="og:url" content="https://cromaktechnology.github.io/pt/acerto-viagem.html">
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Acerto de Viagem v1.0.0 | Software Corporativo para Transportadoras">
+    <meta name="twitter:description" content="6 modos de comissão, diesel/pedágio, vales, prévia A4, Recibo com lacre SHA-256 e alertas de CNH e manutenção.">
+    <meta name="twitter:image" content="https://cromaktechnology.github.io/images/acerto-viagem/avf_dashboard.png">
+
+    <!-- FAVICON & CSS -->
+    <link rel="icon" type="image/png" href="../images/cromak_technology_logo_small.png">
+    <link rel="stylesheet" href="../css/estilo_premiun.css">
+
+    <!-- DADOS ESTRUTURADOS (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://cromaktechnology.github.io/pt/acerto-viagem.html#software",
+          "name": "Acerto de Viagem",
+          "alternateName": ["Sistema de Acerto de Frete e Comissões", "Gestão de Frota Windows"],
+          "operatingSystem": "Windows 10 (64-bit), Windows 11 (64-bit)",
+          "applicationCategory": "BusinessApplication",
+          "softwareVersion": "1.0.0",
+          "releaseNotes": "Versão 1.0.0: Interface Dark Premium PyQt6 (Azul Cobalto) + SQLite WAL, motor Decimal exato com 6 modos de comissão, matriz Responsável x Pago Por, baixa automática de vales, prévia A4, Recibo PDF com lacre SHA-256, gráficos, alertas de CNH/Manutenção e Retenção LGPD.",
+          "offers": {
+            "@type": "Offer",
+            "price": "9.90",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://cromaktechnology.github.io/pt/acerto-viagem.html#planos"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Cromak Technology",
+            "url": "https://cromaktechnology.github.io"
+          },
+          "screenshot": "https://cromaktechnology.github.io/images/acerto-viagem/avf_dashboard.png"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://cromaktechnology.github.io/pt/acerto-viagem.html#webpage",
+          "url": "https://cromaktechnology.github.io/pt/acerto-viagem.html",
+          "name": "Acerto de Viagem v1.0.0 | Frete, Despesas & Comissões",
+          "description": "Página oficial do Acerto de Viagem v1.0.0 para Windows.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Cromak Technology",
+            "url": "https://cromaktechnology.github.io"
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <div id="cromak-header"></div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="product-hero">
+            <div class="container">
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="badge-danger" style="background: rgba(59, 130, 246, 0.18); border: 1px solid #3b82f6; color: #bfdbfe; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        LANÇAMENTO v1.0.0
+                    </span>
+                    <span class="badge-danger" style="background: rgba(0, 255, 136, 0.12); border: 1px solid #00ff88; color: #00ff88; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        FRETE · DESPESAS · COMISSÃO
+                    </span>
+                    <span class="badge-pro" style="margin: 0;">Recibo PDF A4 + Lacre SHA-256</span>
+                </div>
+
+                <h1 style="font-size: 3.6rem; margin-bottom: 12px;">Acerto de Viagem</h1>
+                <p style="font-size: 1.5rem; color: #60a5fa; font-weight: 600; margin-bottom: 18px;">
+                    Fretes, Despesas de Estrada, Comissões, Consumo km/L &amp; Recibo A4
+                </p>
+                <p style="font-size: 1.1rem; color: var(--text-dim); margin-bottom: 25px; max-width: 880px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                    Sistema 100% offline para transportadoras, frotistas e agregados. Lance viagens e fretes, controle diesel e pedágios pela matriz <b>Responsável × Pago Por</b>, abata adiantamentos automaticamente e emita o <b>Recibo de Acerto em PDF A4</b> com prévia em tela e lacre SHA-256.
+                </p>
+                <p style="font-size: 0.95rem; color: var(--accent); margin-bottom: 30px; font-weight: 600; letter-spacing: 0.4px;">
+                    Versão: 1.0.0 (Build: 2026.12) • Windows 10/11 64-bits • Motor Decimal Exato • 40 Dias Grátis
+                </p>
+
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+                    <a href="#planos" class="btn" style="background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; padding: 16px 40px; font-size: 1.15rem; font-weight: bold; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 22px rgba(59, 130, 246, 0.42); transition: var(--transition); display: inline-flex; align-items: center; gap: 10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                        Baixar para Windows
+                    </a>
+                </div>
+
+                <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; color: var(--text-dim); font-size: 0.9rem; margin-bottom: 45px;">
+                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <b>6 Modos de Comissão</b>
+                    </span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <b>Matriz Reembolso × Desconto</b>
+                    </span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <b>Recibo PDF A4 &amp; Excel</b>
+                    </span>
+                </div>
+
+                <img src="../images/acerto-viagem/avf_dashboard.png" alt="Interface principal do Acerto de Viagem v1.0.0 — Dashboard, Gráficos e Alertas" class="screenshot-main lightbox-trigger" style="max-width: 1040px; display: block; margin: 0 auto;">
+            </div>
+        </section>
+
+        <!-- PILARES E MÓDULOS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title" style="text-align: center;">Do Frete ao Recibo Assinado sem Planilhas</h2>
+                <p style="text-align: center; color: var(--text-dim); margin-bottom: 40px; font-size: 1.1rem;">
+                    Cálculo exato em centavos para motoristas próprios, agregados e terceiros — sem arredondamentos errados.
+                </p>
+
+                <div class="info-grid">
+                    <div class="card-pilar" style="border-color: rgba(59, 130, 246, 0.45); background: linear-gradient(145deg, rgba(59, 130, 246, 0.10), rgba(30, 30, 30, 0.6));">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            Motor Exato (Decimal)
+                        </h4>
+                        <p>Suporte a comissão sobre <b>Frete Bruto</b>, <b>Frete Líquido</b> (abatendo diesel/pedágio), <b>Valor Fixo</b>, <b>Por Tonelada</b>, <b>Por KM</b> e <b>Repasse Agregado</b>.</p>
+                    </div>
+
+                    <div class="card-pilar">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                            Matriz Responsável × Pago Por
+                        </h4>
+                        <p>Calcule automaticamente <b>reembolsos</b> (empresa arca e motorista pagou, como chapa) e <b>descontos</b> (motorista arca e empresa pagou no cartão).</p>
+                    </div>
+
+                    <div class="card-pilar">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                            Adiantamentos &amp; Vales
+                        </h4>
+                        <p>Emita vales em PIX, dinheiro ou cartão combustível e faça a <b>baixa automática</b> no fechamento do acerto com saldo final claro a pagar ou receber.</p>
+                    </div>
+
+                    <div class="card-pilar">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            Prévia A4, PDF &amp; Excel
+                        </h4>
+                        <p>Pré-visualize o <b>Recibo de Acerto</b> na tela, gere o PDF A4 oficial com <b>lacre SHA-256</b> para assinatura e exporte o extrato de viagens para Excel.</p>
+                    </div>
+
+                    <div class="card-pilar">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Gráficos &amp; Central de Alertas
+                        </h4>
+                        <p>Acompanhe margem líquida por viagem, composição de despesas e alertas de vencimento de <b>CNH, Toxicológico, Manutenção</b> e acertos pendentes.</p>
+                    </div>
+
+                    <div class="card-pilar">
+                        <h4>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                            Retenção &amp; LGPD Integrada
+                        </h4>
+                        <p>Gerencie motoristas inativos ou desligados com prazos pré-definidos ou ajustáveis (180 a 1.825 dias), anonimizando dados pessoais sem perder o histórico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTAQUE ESPECIAL -->
+        <section class="section" style="padding-top: 20px; padding-bottom: 80px;">
+            <div class="container">
+                <div class="highlight-box" style="border-left: 5px solid #3b82f6; border-color: rgba(59, 130, 246, 0.35); background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(0, 212, 255, 0.04) 100%); margin-top: 0;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+                        <span style="background: rgba(59, 130, 246, 0.16); border: 1px solid #60a5fa; color: #bfdbfe; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            40 Dias Grátis · Zero Mensalidade por Caminhão
+                        </span>
+                        <h3 style="color: #FFF; font-size: 1.75rem; margin: 0;">Acerto Justo, Auditável e Pronto para Assinatura</h3>
+                    </div>
+                    <p style="font-size: 1.08rem; color: var(--text-dim); line-height: 1.75; margin-bottom: 18px;">
+                        Elimine discussões no fechamento de viagem. O <strong>Acerto de Viagem v1.0.0</strong> apresenta toda a memória de cálculo linha a linha e lacra o recibo com hash SHA-256:
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 15px;">
+                        <div style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span style="color: #FFF; font-size: 0.95rem;"><b>Memória Transparente:</b> Fórmula exata visível no recibo</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span style="color: #FFF; font-size: 0.95rem;"><b>Consumo km/L:</b> Controle de litros e média por viagem</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span style="color: #FFF; font-size: 0.95rem;"><b>Lacre SHA-256:</b> Garantia contra adulteração pós-fechamento</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span style="color: #FFF; font-size: 0.95rem;"><b>Banco Local SQLite:</b> Backup em 1 clique e privacidade LGPD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section class="section" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 18px;">Conheça o Sistema por Dentro</h2>
+                <p style="text-align: center; color: var(--text-dim); margin-bottom: 45px; font-size: 1.12rem; max-width: 780px; margin-left: auto; margin-right: auto;">
+                    Capturas reais do <strong>Acerto de Viagem v1.0.0</strong> em funcionamento no Windows. Clique em qualquer tela para ampliar.
+                </p>
+                <div class="gallery-grid">
+                    <div class="gallery-card">
+                        <img src="../images/acerto-viagem/avf_dashboard.png" alt="Dashboard e Gráficos" class="lightbox-trigger">
+                        <div class="card-caption">
+                            <h4>Dashboard &amp; Alertas</h4>
+                            <p>KPIs de fretes, margem líquida, gráficos nativos e alertas de CNH/Manutenção.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="../images/acerto-viagem/avf_acerto.png" alt="Acerto de Viagem e Prévia A4" class="lightbox-trigger">
+                        <div class="card-caption">
+                            <h4>Acerto, Prévia A4 &amp; Lacre SHA-256</h4>
+                            <p>Memória de cálculo em tempo real, fechamento lacrado e PDF A4.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="../images/acerto-viagem/avf_viagens.png" alt="Viagens e Fretes" class="lightbox-trigger">
+                        <div class="card-caption">
+                            <h4>Viagens, Fretes &amp; Exportação</h4>
+                            <p>Controle completo de rotas, KM rodado, comissões e exportação Excel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREÇOS & DOWNLOAD -->
+        <section class="section" id="planos" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 50px;">
+                    <span class="badge-danger" style="margin-bottom: 12px;">LANÇAMENTO OFICIAL · ZERO MENSALIDADE</span>
+                    <h2 class="section-title" style="margin-bottom: 14px;">Teste Grátis por 40 Dias ou Ative Sua Licença</h2>
+                    <p style="color: var(--text-dim); font-size: 1.15rem; max-width: 760px; margin: 0 auto;">
+                        Avalie todos os recursos gratuitamente por <strong>40 dias</strong> ou garanta a licença comercial por apenas <strong style="color: #00FF88;">US$ 9,90</strong>!
+                    </p>
+                </div>
+                <div class="pricing-grid" style="max-width: 920px; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="price-card">
+                        <h3>Avaliação Gratuita</h3>
+                        <div class="price-value">US$ 0<span>/40 dias</span></div>
+                        <ul class="price-features">
+                            <li>Todas as 9 abas liberadas</li>
+                            <li>6 modos de cálculo de comissão</li>
+                            <li>Matriz Responsável × Pago Por + Vales</li>
+                            <li>Recibo de Acerto PDF A4 + Prévia + Excel</li>
+                            <li>Alertas de CNH, Toxicológico e Manutenção</li>
+                            <li>Instalador Windows 64-bits completo</li>
+                        </ul>
+                        <a href="https://www.mediafire.com/file/nmo4tn77y5wezef/AcertoViagem_Setup_v1.0.0.zip/file" target="_blank" rel="noopener" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Baixar para Windows (40 Dias Grátis)</a>
+                        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 12px; margin-bottom: 0;">Sem cartão de crédito · v1.0.0 Windows 10/11</p>
+                    </div>
+                    <div class="price-card popular">
+                        <div class="popular-tag" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">Oferta de Lançamento · B2B</div>
+                        <h3>Licença Oficial</h3>
+                        <div class="price-value" style="color: #00FF88;">US$ 9<span>,90</span></div>
+                        <ul class="price-features">
+                            <li><b>Sem mensalidade por caminhão</b></li>
+                            <li><b>Banco SQLite 100% local e privado</b></li>
+                            <li>Motoristas, veículos e acertos ilimitados</li>
+                            <li>Emissão ilimitada de Recibos PDF A4</li>
+                            <li>Atualizações da série 1.x + Suporte Oficial</li>
+                            <li>Ativação instantânea com chave <code>CMKAVF-</code></li>
+                        </ul>
+                        <a href="suporte.html" class="btn" style="background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);">Adquirir Licença</a>
+                        <p style="font-size: 0.85rem; color: #FFF; font-weight: 600; margin-top: 12px; margin-bottom: 0;">Ativação direta pelo HWID CMKAVF-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" style="padding-bottom: 80px;">
+            <div class="container" style="max-width: 860px; margin: 0 auto;">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Perguntas Frequentes (FAQ)</h2>
+
+                <div style="margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 20px;">
+                    <h4 style="color: #60a5fa; font-size: 1.12rem; margin-bottom: 8px;">Como o sistema trata despesas pagas pelo motorista que são da empresa?</h4>
+                    <p style="color: var(--text-dim); line-height: 1.65;">Pela matriz <b>Responsável × Pago Por</b>: se você marcar Responsável = <b>EMPRESA</b> e Pago Por = <b>MOTORISTA</b> (ex.: chapa/descarga), o motor soma automaticamente como <b>(+) Reembolso</b> no saldo do motorista.</p>
+                </div>
+
+                <div style="margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 20px;">
+                    <h4 style="color: #60a5fa; font-size: 1.12rem; margin-bottom: 8px;">Atende tanto motorista próprio (CLT) quanto agregado?</h4>
+                    <p style="color: var(--text-dim); line-height: 1.65;">Sim! Você pode configurar comissão sobre o Frete Bruto, Frete Líquido (abatendo diesel/pedágio), Valor Fixo, Por Tonelada, Por KM ou <b>Repasse Agregado</b> (ex.: 88% para o agregado e 12% de retenção da transportadora).</p>
+                </div>
+
+                <div style="margin-bottom: 10px; padding-bottom: 10px;">
+                    <h4 style="color: #60a5fa; font-size: 1.12rem; margin-bottom: 8px;">O que acontece quando fecho um acerto?</h4>
+                    <p style="color: var(--text-dim); line-height: 1.65;">O sistema gera o código sequencial <code>AC-2026-XXXX</code>, calcula o <b>Lacre SHA-256</b>, baixa automaticamente os adiantamentos em aberto vinculados e libera o <b>Recibo PDF A4</b> pronto para assinatura.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="cromak-footer"></div>
+    <script src="../js/menu.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
