@@ -102,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
                                 <div class="submenu-content">
+                                    <a href="backup-vault.html">BackupVault</a>
                                     <a href="sst-epi-control.html">SST &amp; EPI Control</a>
                                     <a href="ponto-escala-engine.html">Ponto &amp; Escala Engine</a>
                                     <a href="holerite-engine.html">Holerite Engine</a>
@@ -541,6 +542,18 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
         },
         {
+            file: "backup-vault.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "AES-256 / GFS / WORM" : "AES-256 / GFS / WORM",
+            name: "Cromak BackupVault",
+            desc: lang === "pt"
+                ? "Backup corporativo 100% offline com cofres AES-256-GCM, deduplicação, retenção GFS, anti-ransomware, trilha WORM SHA-256 e prova automática de restore."
+                : "100% offline corporate backup with AES-256-GCM vaults, deduplication, GFS retention, anti-ransomware, WORM audit trail, and restore proof.",
+            keywords: "backupvault backup corporativo aes 256 gcm gfs ransomware restore rpo rto worm"
+        },
+        {
             file: "sst-epi-control.html",
             category: "business",
             categoryName: t.cat_business,
@@ -884,7 +897,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html"];
+    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html"];
 
     if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
         exibirAvisoIdiomaExclusivoPT(paginaAtual);
@@ -908,6 +921,8 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         texto = 'O <strong style="color:#fff;">Cromak LGPD PDF Redactor</strong> foi projetado especificamente para a legislação brasileira (<strong style="color:#fb7185;">LGPD — Lei nº 13.709/2018</strong>), por isso esta página está disponível apenas em Português.';
     } else if (paginaAtual === "sst-epi-control.html") {
         texto = 'O <strong style="color:#fff;">Cromak SST &amp; EPI Control</strong> segue exclusivamente as Normas Regulamentadoras do Brasil (<strong style="color:#a78bfa;">NR-1, NR-6, NR-7 e eSocial</strong>), por isso esta página está disponível apenas em Português.';
+    } else if (paginaAtual === "backup-vault.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak BackupVault</strong> está disponível atualmente em Português (o aplicativo já possui alternância PT/EN integrada).';
     }
 
     var overlay = document.createElement("div");

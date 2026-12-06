@@ -52,6 +52,13 @@
       "categoria": "Otimização",
       "descricao": "Limpeza profunda, otimização de inicialização e manutenção avançada do Windows.",
       "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-backup-vault",
+      "nome": "Cromak BackupVault",
+      "categoria": "Backup & Segurança",
+      "descricao": "Cofres AES-256-GCM, retenção GFS, anti-ransomware, trilha WORM e prova de restore.",
+      "url": "https://cromaktechnology.github.io/"
     }
   ]
 }
