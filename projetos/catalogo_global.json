@@ -59,6 +59,13 @@
       "categoria": "Backup & Segurança",
       "descricao": "Cofres AES-256-GCM, retenção GFS, anti-ransomware, trilha WORM e prova de restore.",
       "url": "https://cromaktechnology.github.io/"
+    },
+    {
+      "slug": "cromak-recibos-pedidos",
+      "nome": "Cromak Recibos & Pedidos",
+      "categoria": "Financeiro & Vendas",
+      "descricao": "4 modelos em PDF A4 (Canhoto, Completo, Aluguel, Pedido), extenso BRL e busca 1.000+.",
+      "url": "https://cromaktechnology.github.io/"
     }
   ]
 }

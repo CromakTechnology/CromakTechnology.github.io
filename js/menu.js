@@ -102,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function() {
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
                                 <div class="submenu-content">
+                                    <a href="recibos-pedidos.html">Recibos &amp; Pedidos</a>
                                     <a href="backup-vault.html">BackupVault</a>
                                     <a href="sst-epi-control.html">SST &amp; EPI Control</a>
                                     <a href="ponto-escala-engine.html">Ponto &amp; Escala Engine</a>
@@ -542,6 +543,18 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
         },
         {
+            file: "recibos-pedidos.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Recibos / Aluguel / Pedido" : "Receipts / Rent / Orders",
+            name: "Cromak Recibos & Pedidos",
+            desc: lang === "pt"
+                ? "4 modelos clássicos em PDF A4 (Canhoto, Completo, Aluguel e Pedido), valor por extenso automático, busca inteligente 1.000+ clientes e trilha WORM."
+                : "4 classic A4 PDF models (Stub, Commercial, Rent, Order), automatic BRL text, smart client search, and WORM audit trail.",
+            keywords: "recibos pedidos canhoto aluguel cheque pix pdf a4 extenso clientes"
+        },
+        {
             file: "backup-vault.html",
             category: "business",
             categoryName: t.cat_business,
@@ -897,7 +910,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html"];
+    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html", "recibos-pedidos.html"];
 
     if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
         exibirAvisoIdiomaExclusivoPT(paginaAtual);
@@ -923,6 +936,8 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         texto = 'O <strong style="color:#fff;">Cromak SST &amp; EPI Control</strong> segue exclusivamente as Normas Regulamentadoras do Brasil (<strong style="color:#a78bfa;">NR-1, NR-6, NR-7 e eSocial</strong>), por isso esta página está disponível apenas em Português.';
     } else if (paginaAtual === "backup-vault.html") {
         texto = 'A página web do <strong style="color:#fff;">Cromak BackupVault</strong> está disponível atualmente em Português (o aplicativo já possui alternância PT/EN integrada).';
+    } else if (paginaAtual === "recibos-pedidos.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak Recibos &amp; Pedidos</strong> está disponível atualmente em Português (o aplicativo já possui alternância PT/EN integrada).';
     }
 
     var overlay = document.createElement("div");
