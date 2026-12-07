@@ -80,6 +80,20 @@
       "categoria": "Segurança & Portaria",
       "descricao": "Visitantes e prestadores (ASO/NR), claviculário, veículos/lacres, turnos e LGPD.",
       "url": "https://cromaktechnology.github.io/pt/portaria-visitantes.html"
+    },
+    {
+      "slug": "cromak-controle-frota",
+      "nome": "Cromak Controle de Frota & Combustível",
+      "categoria": "Logística & Frota",
+      "descricao": "Abastecimentos anti-fraude km/L, R$/km, manutenções, multas, alertas CNH/CRLV, vínculo Commerce 360 e PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/controle-frota.html"
+    },
+    {
+      "slug": "cromak-diario-obra",
+      "nome": "Cromak Diário de Obra (RDO) & Medição",
+      "categoria": "Engenharia & Obras",
+      "descricao": "RDO com fotos no PDF A4, assinatura WORM, Boletim de Medição contra EAP, CSV e vínculo Commerce 360.",
+      "url": "https://cromaktechnology.github.io/pt/diario-obra.html"
     }
   ]
 }

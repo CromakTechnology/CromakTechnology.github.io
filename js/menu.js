@@ -102,6 +102,8 @@ document.addEventListener("DOMContentLoaded", function() {
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
                                 <div class="submenu-content">
+                                    <a href="controle-frota.html">Controle de Frota &amp; Combustível</a>
+                                    <a href="diario-obra.html">Diário de Obra (RDO) &amp; Medição</a>
                                     <a href="orcamentos-os.html">Orçamentos &amp; OS</a>
                                     <a href="portaria-visitantes.html">Portaria, Visitantes &amp; Chaves</a>
                                     <a href="recibos-pedidos.html">Recibos &amp; Pedidos</a>
@@ -545,6 +547,26 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
         },
         {
+            file: "controle-frota.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Frota / Combustível / CNH" : "Fleet / Fuel",
+            name: "Cromak Controle de Frota & Combustível",
+            desc: lang === "pt" ? "Abastecimentos com detecção anti-fraude km/L, R$/km, manutenções, multas, CNH/CRLV, vínculo Commerce 360 e PDF A4." : "Fleet & fuel tracking, km/L anomaly detection, maintenance, driver licenses & Commerce 360.",
+            keywords: "controle de frota combustivel abastecimento anti fraude km l manutencoes multas cnh crlv commerce 360 pdf"
+        },
+        {
+            file: "diario-obra.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "RDO / Fotos / Medição EAP" : "Site Diary / Measurement",
+            name: "Cromak Diário de Obra (RDO) & Medição",
+            desc: lang === "pt" ? "Diário de Obra (RDO) com fotos no PDF A4, cópia rápida de efetivo, assinatura WORM, Boletins de Medição contra EAP e Commerce 360." : "Daily construction log (RDO) with photos in PDF A4, WORM signature & progress billing.",
+            keywords: "diario de obra rdo medicao eap boletim construcao civil fotos pdf assinatura worm commerce 360"
+        },
+        {
             file: "orcamentos-os.html",
             category: "business",
             categoryName: t.cat_business,
@@ -932,7 +954,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html", "recibos-pedidos.html", "orcamentos-os.html", "portaria-visitantes.html"];
+    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html", "recibos-pedidos.html", "orcamentos-os.html", "portaria-visitantes.html", "controle-frota.html", "diario-obra.html"];
 
     if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
         exibirAvisoIdiomaExclusivoPT(paginaAtual);
@@ -964,6 +986,10 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         texto = 'A página web do <strong style="color:#fff;">Cromak Orçamentos &amp; OS</strong> está disponível atualmente em Português.';
     } else if (paginaAtual === "portaria-visitantes.html") {
         texto = 'A página web do <strong style="color:#fff;">Cromak Portaria, Visitantes &amp; Chaves</strong> está disponível atualmente em Português.';
+    } else if (paginaAtual === "controle-frota.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak Controle de Frota &amp; Combustível</strong> está disponível atualmente em Português.';
+    } else if (paginaAtual === "diario-obra.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak Diário de Obra (RDO) &amp; Medição</strong> está disponível atualmente em Português.';
     }
 
     var overlay = document.createElement("div");
