@@ -1,6 +1,34 @@
 // menu.js
 // Script para injetar o Cabeçalho, Rodapé e Caixa de Pesquisa Global do site Cromak Technology
 
+// Lista centralizada das páginas que existem apenas em /pt/ (ainda sem tradução em /en/).
+// Quando alguma dessas páginas ganhar versão em /en/, basta remover o arquivo desta lista.
+const PAGINAS_SOMENTE_PT = [
+    "acerto-viagem.html",
+    "almoxarifado-cautela.html",
+    "backup-vault.html",
+    "condominio.html",
+    "controle-frota.html",
+    "diario-obra.html",
+    "ferias-rescisao.html",
+    "holerite-engine.html",
+    "hospedagens.html",
+    "imobiliaria-aluguel.html",
+    "lgpd-pdf-redactor.html",
+    "orcamentos-os.html",
+    "ponto-escala-engine.html",
+    "portaria-visitantes.html",
+    "recibos-pedidos.html",
+    "sst-epi-control.html"
+];
+
+function resolverUrlPagina(arquivo, isEnglish) {
+    if (isEnglish && PAGINAS_SOMENTE_PT.indexOf(arquivo) !== -1) {
+        return "../pt/" + arquivo;
+    }
+    return arquivo;
+}
+
 document.addEventListener("DOMContentLoaded", function() {
     
     // 1. Detectar o idioma baseado na URL (se tiver "/en/" na URL, é inglês)
@@ -98,54 +126,60 @@ document.addEventListener("DOMContentLoaded", function() {
                         <button class="dropbtn">${t.products}</button>
                         <div class="dropdown-content">
                             
-                            <!-- Submenu: Empresarial & RH -->
+                            <!-- Submenu: Empresarial & RH (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="controle-frota.html">Controle de Frota &amp; Combustível</a>
-                                    <a href="diario-obra.html">Diário de Obra (RDO) &amp; Medição</a>
-                                    <a href="orcamentos-os.html">Orçamentos &amp; OS</a>
-                                    <a href="portaria-visitantes.html">Portaria, Visitantes &amp; Chaves</a>
-                                    <a href="recibos-pedidos.html">Recibos &amp; Pedidos</a>
-                                    <a href="backup-vault.html">BackupVault</a>
-                                    <a href="sst-epi-control.html">SST &amp; EPI Control</a>
-                                    <a href="ponto-escala-engine.html">Ponto &amp; Escala Engine</a>
-                                    <a href="holerite-engine.html">Holerite Engine</a>
+                                    <a href="${resolverUrlPagina('acerto-viagem.html', isEnglish)}">Acerto de Viagem</a>
+                                    <a href="${resolverUrlPagina('almoxarifado-cautela.html', isEnglish)}">Almoxarifado &amp; Cautela</a>
+                                    <a href="${resolverUrlPagina('backup-vault.html', isEnglish)}">BackupVault</a>
+                                    <a href="${resolverUrlPagina('condominio.html', isEnglish)}">Condomínio</a>
+                                    <a href="${resolverUrlPagina('controle-frota.html', isEnglish)}">Controle de Frota &amp; Combustível</a>
+                                    <a href="${resolverUrlPagina('diario-obra.html', isEnglish)}">Diário de Obra (RDO) &amp; Medição</a>
+                                    <a href="${resolverUrlPagina('ferias-rescisao.html', isEnglish)}">Férias &amp; Rescisão</a>
+                                    <a href="${resolverUrlPagina('holerite-engine.html', isEnglish)}">Holerite Engine</a>
+                                    <a href="${resolverUrlPagina('hospedagens.html', isEnglish)}">Hospedagens</a>
+                                    <a href="${resolverUrlPagina('imobiliaria-aluguel.html', isEnglish)}">Imobiliária &amp; Aluguel</a>
+                                    <a href="${resolverUrlPagina('orcamentos-os.html', isEnglish)}">Orçamentos &amp; OS</a>
+                                    <a href="${resolverUrlPagina('ponto-escala-engine.html', isEnglish)}">Ponto &amp; Escala Engine</a>
+                                    <a href="${resolverUrlPagina('portaria-visitantes.html', isEnglish)}">Portaria, Visitantes &amp; Chaves</a>
+                                    <a href="${resolverUrlPagina('recibos-pedidos.html', isEnglish)}">Recibos &amp; Pedidos</a>
+                                    <a href="${resolverUrlPagina('sst-epi-control.html', isEnglish)}">SST &amp; EPI Control</a>
                                 </div>
                             </div>
 
-                            <!-- Submenu: Privacidade & Dados -->
+                            <!-- Submenu: Privacidade & Dados (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_privacy} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="lgpd-pdf-redactor.html">LGPD PDF Redactor</a>
-                                    <a href="metadata_remover.html">Metadata Remover</a>
-                                    <a href="password_guard.html">Password Guard</a>
-                                    <a href="smart-crypt.html">Smart Crypt</a>
+                                    <a href="${resolverUrlPagina('lgpd-pdf-redactor.html', isEnglish)}">LGPD PDF Redactor</a>
+                                    <a href="${resolverUrlPagina('metadata_remover.html', isEnglish)}">Metadata Remover</a>
+                                    <a href="${resolverUrlPagina('password_guard.html', isEnglish)}">Password Guard</a>
+                                    <a href="${resolverUrlPagina('smart-crypt.html', isEnglish)}">Smart Crypt</a>
                                 </div>
                             </div>
 
-                            <!-- Submenu: Segurança & Rede -->
+                            <!-- Submenu: Segurança & Rede (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_security} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="connection-blackout.html">Connection Blackout</a>
-                                    <a href="forensics.html">Forensics Security</a>
-                                    <a href="install-protector.html">Install Protector</a>
-                                    <a href="instant-rollback.html">Instant Rollback</a>
-                                    <a href="network-fix.html">Network Fix</a>
-                                    <a href="silent-observer.html">Silent Observer</a>
-                                    <a href="syslock.html">SysLock</a>
-                                    <a href="update-guardian.html">Update Guardian</a>
+                                    <a href="${resolverUrlPagina('connection-blackout.html', isEnglish)}">Connection Blackout</a>
+                                    <a href="${resolverUrlPagina('forensics.html', isEnglish)}">Forensics Security</a>
+                                    <a href="${resolverUrlPagina('install-protector.html', isEnglish)}">Install Protector</a>
+                                    <a href="${resolverUrlPagina('instant-rollback.html', isEnglish)}">Instant Rollback</a>
+                                    <a href="${resolverUrlPagina('network-fix.html', isEnglish)}">Network Fix</a>
+                                    <a href="${resolverUrlPagina('silent-observer.html', isEnglish)}">Silent Observer</a>
+                                    <a href="${resolverUrlPagina('syslock.html', isEnglish)}">SysLock</a>
+                                    <a href="${resolverUrlPagina('update-guardian.html', isEnglish)}">Update Guardian</a>
                                 </div>
                             </div>
                             
-                            <!-- Submenu: Desenvolvimento -->
+                            <!-- Submenu: Desenvolvimento (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_dev} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="install_compiler.html">Install Compiler</a>
-                                    <a href="web_to_apk_compiler.html">Web To Apk Compiler</a>
+                                    <a href="${resolverUrlPagina('install_compiler.html', isEnglish)}">Install Compiler</a>
+                                    <a href="${resolverUrlPagina('web_to_apk_compiler.html', isEnglish)}">Web To Apk Compiler</a>
                                 </div>
                             </div>
                             
@@ -153,31 +187,31 @@ document.addEventListener("DOMContentLoaded", function() {
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_accessibility} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="bridge-vox.html">Bridge Vox</a>
+                                    <a href="${resolverUrlPagina('bridge-vox.html', isEnglish)}">Bridge Vox</a>
                                 </div>
                             </div>
 
-                            <!-- Submenu: Otimização -->
+                            <!-- Submenu: Otimização (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_optimization} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="cromak-zip.html">Cromak ZIP</a>
-                                    <a href="deepclean_suite.html">DeepClean Suite</a>
+                                    <a href="${resolverUrlPagina('cromak-zip.html', isEnglish)}">Cromak ZIP</a>
+                                    <a href="${resolverUrlPagina('deepclean_suite.html', isEnglish)}">DeepClean Suite</a>
                                 </div>
                             </div>
 
-                            <!-- Submenu: Utilitários -->
+                            <!-- Submenu: Utilitários (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_utils} <span>▸</span></a>
                                 <div class="submenu-content">
-                                    <a href="clock.html">Clock & Alarm</a>
-                                    <a href="converter.html">Universal Converter</a>
-                                    <a href="dock.html">Dock</a>
-                                    <a href="file-finder.html">File Finder</a>
-                                    <a href="new-tab-service.html">NewTab</a>
-                                    <a href="png_to_ico_converter.html">PNG To ICO Converter</a>
-                                    <a href="photoviewer.html">Photo Viewer</a>
-                                    <a href="screen-recorder.html">Screen Recorder</a>
+                                    <a href="${resolverUrlPagina('clock.html', isEnglish)}">Clock &amp; Alarm</a>
+                                    <a href="${resolverUrlPagina('dock.html', isEnglish)}">Dock</a>
+                                    <a href="${resolverUrlPagina('file-finder.html', isEnglish)}">File Finder</a>
+                                    <a href="${resolverUrlPagina('new-tab-service.html', isEnglish)}">NewTab</a>
+                                    <a href="${resolverUrlPagina('photoviewer.html', isEnglish)}">Photo Viewer</a>
+                                    <a href="${resolverUrlPagina('png_to_ico_converter.html', isEnglish)}">PNG To ICO Converter</a>
+                                    <a href="${resolverUrlPagina('screen-recorder.html', isEnglish)}">Screen Recorder</a>
+                                    <a href="${resolverUrlPagina('converter.html', isEnglish)}">Universal Converter</a>
                                 </div>
                             </div>
 
@@ -547,6 +581,66 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "lgpd pdf redactor tarjar anonimizar gratis cpf cnpj rg metadados xmp sha256"
         },
         {
+            file: "acerto-viagem.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Viagens / Frete / Comissões" : "Trip & Freight Settlement",
+            name: "Cromak Acerto de Viagem",
+            desc: lang === "pt" ? "Acertos de viagem, fretes, comissões de motoristas, adiantamentos, despesas e consumo médio km/L com PDF A4." : "Trip settlements, freight, driver commissions, expenses & km/L fuel reports.",
+            keywords: "acerto de viagem frete comissao motorista diesel pedagio adiantamento km l pdf"
+        },
+        {
+            file: "almoxarifado-cautela.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Ferramentaria / Cautela / Estoque" : "Tool Crib / Inventory",
+            name: "Cromak Almoxarifado & Cautela",
+            desc: lang === "pt" ? "Controle de ferramentaria, Termo de Cautela PDF, calibração, devoluções e saldo de estoque com auditoria." : "Tool crib control, custody receipts PDF, calibration tracking & stock audit.",
+            keywords: "almoxarifado cautela ferramentaria termo devolucao calibracao estoque patrimonio"
+        },
+        {
+            file: "ferias-rescisao.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "RH / Férias / Rescisão TRCT" : "HR / Vacation & Termination",
+            name: "Cromak Férias & Rescisão",
+            desc: lang === "pt" ? "Cálculo de Férias CLT, Rescisão TRCT, vigia NR-5, avos proporcionais, 1/3 constitucional e auditoria WORM." : "Brazilian labor vacation & TRCT termination calculation with WORM audit.",
+            keywords: "ferias rescisao trct clt aviso previo multa fgts nr5 rh calculo trabalhista"
+        },
+        {
+            file: "hospedagens.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Hotel / Pousada / FNRH" : "PMS / Hotel & Inn",
+            name: "Cromak Hospedagens",
+            desc: lang === "pt" ? "PMS para pousada, hotel e chalés com mapa de quartos, reservas, tarifas, FNRH PDF e fechamento de caixa." : "Hotel & inn PMS with room map, reservations, rates, FNRH PDF & cash register.",
+            keywords: "hospedagens hotel pousada chale pms reserva mapa quartos fnrh diaria check in"
+        },
+        {
+            file: "condominio.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Condomínio / Rateio / Portaria" : "Condo / HOA",
+            name: "Cromak Condomínio",
+            desc: lang === "pt" ? "Rateio por fração ideal, multa 2% + juros 1%, bloqueio de reservas, encomendas, atas e Balancete PDF A4." : "HOA fee split, reservations, packages, minutes & financial report PDF A4.",
+            keywords: "condominio sindico rateio fracao ideal inadimplencia multa juros reservas encomendas atas balancete pdf"
+        },
+        {
+            file: "imobiliaria-aluguel.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Imobiliária / Aluguel / Recibo" : "Real Estate / Rent",
+            name: "Cromak Imobiliária & Aluguel",
+            desc: lang === "pt" ? "Contratos com garantias, pro-rata, taxa adm e repasse líquido, vistoria com fotos e Recibo de Aluguel 2 Vias editável." : "Lease contracts, owner payouts, pro-rata, inspections & 2-copy rent receipt PDF.",
+            keywords: "imobiliaria aluguel contrato garantia caucao pro rata repasse proprietario vistoria recibo 2 vias canhoto"
+        },
+        {
             file: "controle-frota.html",
             category: "business",
             categoryName: t.cat_business,
@@ -786,8 +880,9 @@ document.addEventListener("DOMContentLoaded", function() {
         let html = `<div class="cromak-search-section-title">${sectionTitle} (${filtered.length})</div>`;
 
         filtered.forEach((item, index) => {
+            const itemHref = resolverUrlPagina(item.file, isEnglish);
             html += `
-            <a href="${item.file}" class="cromak-search-item" data-index="${index}">
+            <a href="${itemHref}" class="cromak-search-item" data-index="${index}">
                 <div class="cromak-search-item-icon">
                     ${getCategorySvg(item.category)}
                 </div>
@@ -870,7 +965,7 @@ document.addEventListener("DOMContentLoaded", function() {
             } else if (e.key === "Enter") {
                 e.preventDefault();
                 if (selectedResultIndex >= 0 && currentResultsList[selectedResultIndex]) {
-                    window.location.href = currentResultsList[selectedResultIndex].file;
+                    window.location.href = resolverUrlPagina(currentResultsList[selectedResultIndex].file, isEnglish);
                 }
             }
         });
@@ -954,9 +1049,8 @@ document.addEventListener("DOMContentLoaded", function() {
 function mudarIdioma(lang, event) {
     if (event) event.preventDefault();
     var paginaAtual = window.location.pathname.split("/").pop() || "index.html";
-    var paginasSomentePT = ["holerite-engine.html", "ponto-escala-engine.html", "lgpd-pdf-redactor.html", "sst-epi-control.html", "backup-vault.html", "recibos-pedidos.html", "orcamentos-os.html", "portaria-visitantes.html", "controle-frota.html", "diario-obra.html"];
 
-    if (lang === "en" && paginasSomentePT.indexOf(paginaAtual) !== -1) {
+    if (lang === "en" && PAGINAS_SOMENTE_PT.indexOf(paginaAtual) !== -1) {
         exibirAvisoIdiomaExclusivoPT(paginaAtual);
         return;
     }
@@ -971,8 +1065,10 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         existente.remove();
     }
 
-    var texto = 'O <strong style="color:#fff;">Cromak Holerite Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT, INSS, IRRF e FGTS</strong>), por isso não está disponível na versão em inglês.';
-    if (paginaAtual === "ponto-escala-engine.html") {
+    var texto = 'Esta página da <strong style="color:#fff;">Cromak Technology</strong> está disponível atualmente apenas em Português (PT-BR).';
+    if (paginaAtual === "holerite-engine.html") {
+        texto = 'O <strong style="color:#fff;">Cromak Holerite Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT, INSS, IRRF e FGTS</strong>), por isso não está disponível na versão em inglês.';
+    } else if (paginaAtual === "ponto-escala-engine.html") {
         texto = 'O <strong style="color:#fff;">Cromak Ponto &amp; Escala Engine</strong> segue exclusivamente as regras trabalhistas do Brasil (<strong style="color:#fb7185;">CLT e Portaria 671 MTE</strong>), por isso esta página está disponível apenas em Português.';
     } else if (paginaAtual === "lgpd-pdf-redactor.html") {
         texto = 'O <strong style="color:#fff;">Cromak LGPD PDF Redactor</strong> foi projetado especificamente para a legislação brasileira (<strong style="color:#fb7185;">LGPD — Lei nº 13.709/2018</strong>), por isso esta página está disponível apenas em Português.';
@@ -990,6 +1086,10 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         texto = 'A página web do <strong style="color:#fff;">Cromak Controle de Frota &amp; Combustível</strong> está disponível atualmente em Português.';
     } else if (paginaAtual === "diario-obra.html") {
         texto = 'A página web do <strong style="color:#fff;">Cromak Diário de Obra (RDO) &amp; Medição</strong> está disponível atualmente em Português.';
+    } else if (paginaAtual === "condominio.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak Condomínio</strong> está disponível atualmente em Português.';
+    } else if (paginaAtual === "imobiliaria-aluguel.html") {
+        texto = 'A página web do <strong style="color:#fff;">Cromak Imobiliária &amp; Aluguel</strong> está disponível atualmente em Português.';
     }
 
     var overlay = document.createElement("div");

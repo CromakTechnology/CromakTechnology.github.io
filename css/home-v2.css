@@ -717,3 +717,124 @@
     line-height: 1.65 !important;
     font-weight: 400;
 }
+
+/* =========================================================
+   FILTRO DE CATEGORIAS DO ARSENAL (FILTER PILLS / CHIPS)
+========================================================= */
+.arsenal-category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 18px auto 16px auto;
+    max-width: 1220px;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    user-select: none;
+    outline: none;
+    white-space: nowrap;
+}
+
+.cat-pill .cat-icon {
+    width: 13px;
+    height: 13px;
+    opacity: 0.78;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cat-pill .cat-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+    background: rgba(0, 212, 255, 0.09);
+    border-color: rgba(0, 212, 255, 0.45);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.14);
+}
+
+.cat-pill:hover .cat-icon {
+    opacity: 1;
+    color: #00d4ff;
+}
+
+.cat-pill.active {
+    background: linear-gradient(135deg, #00d4ff 0%, #007bff 100%);
+    border-color: transparent;
+    color: #050914;
+    font-weight: 700;
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.42), 0 3px 10px rgba(0, 123, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.cat-pill.active .cat-icon {
+    opacity: 1;
+    color: #050914;
+}
+
+.cat-pill.active .cat-count {
+    background: rgba(5, 9, 20, 0.22);
+    color: #050914;
+}
+
+.arsenal-card.is-hidden {
+    display: none !important;
+}
+
+.arsenal-card.cat-fade-in {
+    animation: catCardFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes catCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .arsenal-category-pills {
+        gap: 6px;
+        margin: 14px auto 14px auto;
+    }
+
+    .cat-pill {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+        gap: 5px;
+    }
+
+    .cat-pill .cat-icon {
+        width: 12px;
+        height: 12px;
+    }
+}

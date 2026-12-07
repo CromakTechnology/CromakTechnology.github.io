@@ -94,6 +94,20 @@
       "categoria": "Engenharia & Obras",
       "descricao": "RDO com fotos no PDF A4, assinatura WORM, Boletim de Medição contra EAP, CSV e vínculo Commerce 360.",
       "url": "https://cromaktechnology.github.io/pt/diario-obra.html"
+    },
+    {
+      "slug": "cromak-condominio",
+      "nome": "Cromak Condomínio",
+      "categoria": "Gestão Condominial",
+      "descricao": "Rateio por fração ideal, multa/juros, reservas, portaria de encomendas, atas e Balancete PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/condominio.html"
+    },
+    {
+      "slug": "cromak-imobiliaria-aluguel",
+      "nome": "Cromak Imobiliária & Aluguel",
+      "categoria": "Gestão Imobiliária",
+      "descricao": "Contratos com garantias, pro-rata, repasse líquido, vistoria com fotos e Recibo 2 Vias editável.",
+      "url": "https://cromaktechnology.github.io/pt/imobiliaria-aluguel.html"
     }
   ]
 }

@@ -198,4 +198,63 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
+    // =========================================================
+    // 4. FILTRO DE CATEGORIAS DO ARSENAL (FILTER PILLS)
+    // =========================================================
+    const categoryPills = document.querySelectorAll(".arsenal-category-pills .cat-pill");
+    const arsenalCards = document.querySelectorAll(".arsenal-grid .arsenal-card");
+
+    if (categoryPills.length > 0 && arsenalCards.length > 0) {
+        // Calcula automaticamente os contadores por categoria
+        const counts = { todos: arsenalCards.length };
+        arsenalCards.forEach(card => {
+            const cat = card.dataset.category || "sistema";
+            counts[cat] = (counts[cat] || 0) + 1;
+        });
+
+        categoryPills.forEach(pill => {
+            const cat = pill.dataset.category;
+            const badge = pill.querySelector(".cat-count");
+            if (badge) {
+                badge.textContent = counts[cat] || 0;
+            }
+            // Oculta automaticamente pílulas que não tiverem nenhum card naquele idioma
+            if (cat !== "todos" && (!counts[cat] || counts[cat] === 0)) {
+                pill.style.display = "none";
+            }
+        });
+
+        function applyCategoryFilter(selectedCat) {
+            categoryPills.forEach(pill => {
+                const isActive = (pill.dataset.category === selectedCat);
+                pill.classList.toggle("active", isActive);
+                pill.setAttribute("aria-selected", isActive ? "true" : "false");
+            });
+
+            arsenalCards.forEach(card => {
+                const cardCat = card.dataset.category || "sistema";
+                const shouldShow = (selectedCat === "todos" || cardCat === selectedCat);
+
+                if (shouldShow) {
+                    card.classList.remove("is-hidden");
+                    card.classList.remove("cat-fade-in");
+                    // Força reflow para reiniciar animação suave
+                    void card.offsetWidth;
+                    card.classList.add("cat-fade-in");
+                } else {
+                    card.classList.add("is-hidden");
+                    card.classList.remove("cat-fade-in");
+                }
+            });
+        }
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener("click", function () {
+                const targetCat = this.dataset.category || "todos";
+                applyCategoryFilter(targetCat);
+            });
+        });
+    }
+
 });
