@@ -65,7 +65,21 @@
       "nome": "Cromak Recibos & Pedidos",
       "categoria": "Financeiro & Vendas",
       "descricao": "4 modelos em PDF A4 (Canhoto, Completo, Aluguel, Pedido), extenso BRL e busca 1.000+.",
-      "url": "https://cromaktechnology.github.io/"
+      "url": "https://cromaktechnology.github.io/pt/recibos-pedidos.html"
+    },
+    {
+      "slug": "cromak-orcamentos-os",
+      "nome": "Cromak Orçamentos & OS",
+      "categoria": "Serviços & Oficinas",
+      "descricao": "Orçamentos, Ordens de Serviço, Bip EAN integrado ao Commerce 360, margem e PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/orcamentos-os.html"
+    },
+    {
+      "slug": "cromak-portaria-visitantes",
+      "nome": "Cromak Portaria, Visitantes & Chaves",
+      "categoria": "Segurança & Portaria",
+      "descricao": "Visitantes e prestadores (ASO/NR), claviculário, veículos/lacres, turnos e LGPD.",
+      "url": "https://cromaktechnology.github.io/pt/portaria-visitantes.html"
     }
   ]
 }
