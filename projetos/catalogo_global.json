@@ -108,6 +108,90 @@
       "categoria": "Gestão Imobiliária",
       "descricao": "Contratos com garantias, pro-rata, repasse líquido, vistoria com fotos e Recibo 2 Vias editável.",
       "url": "https://cromaktechnology.github.io/pt/imobiliaria-aluguel.html"
+    },
+    {
+      "slug": "cromak-oficina-mecanica",
+      "nome": "Oficina Mecânica & Auto Center",
+      "categoria": "Empresarial",
+      "descricao": "Ordens de Serviço veiculares por placa, revisões por KM, peças, mão de obra e PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/oficina-mecanica.html"
+    },
+    {
+      "slug": "cromak-assistencia-tecnica",
+      "nome": "Assistência Técnica",
+      "categoria": "Empresarial",
+      "descricao": "OS para celulares e PCs com IMEI/Serial, checklist de entrada, laudo e garantia PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/assistencia-tecnica.html"
+    },
+    {
+      "slug": "cromak-pet-shop-vet",
+      "nome": "Pet Shop & Clínica Vet",
+      "categoria": "Empresarial",
+      "descricao": "Agenda de banho e tosa, cadastro de pets e alergias, carteira de vacinas e Ficha PDF A4.",
+      "url": "https://cromaktechnology.github.io/pt/pet-shop-vet.html"
+    },
+    {
+      "slug": "cromak-clinica-prontuario",
+      "nome": "Clínica & Prontuário",
+      "categoria": "Saúde & Clínicas",
+      "descricao": "Agenda médica, prontuário CID-10, Receituário CRM, Atestado A4 e PIX offline.",
+      "url": "https://cromaktechnology.github.io/pt/clinica-prontuario.html"
+    },
+    {
+      "slug": "cromak-certificados-cursos",
+      "nome": "Certificados & Cursos",
+      "categoria": "Educação & Treinamentos",
+      "descricao": "Certificados A4 Frente/Verso, gestão de turmas, lista de presença e PIX offline.",
+      "url": "https://cromaktechnology.github.io/pt/certificados-cursos.html"
+    },
+    {
+      "slug": "cromak-cobranca-inadimplencia",
+      "nome": "Cobrança & Inadimplência",
+      "categoria": "Financeiro & Crédito",
+      "descricao": "Régua de cobrança, multa/juros automáticos, acordos, Carta Extrajudicial A4 e PIX offline.",
+      "url": "https://cromaktechnology.github.io/pt/cobranca-inadimplencia.html"
+    },
+    {
+      "slug": "cromak-conciliador-ofx",
+      "nome": "Conciliador OFX & Bancário",
+      "categoria": "Financeiro & Bancário",
+      "descricao": "Importação OFX/QFX/CSV, deduplicação FITID, conciliação automática e Relatório A4.",
+      "url": "https://cromaktechnology.github.io/pt/conciliador-ofx.html"
+    },
+    {
+      "slug": "cromak-manutencao-pmoc",
+      "nome": "Manutenção & PMOC",
+      "categoria": "Engenharia & HVAC",
+      "descricao": "Plano PMOC Lei 13.589/2018, equipamentos HVAC, preventivas, Laudo A4 e QR PIX offline.",
+      "url": "https://cromaktechnology.github.io/pt/manutencao-pmoc.html"
+    },
+    {
+      "slug": "cromak-etiquetas-qr",
+      "nome": "Etiquetas & QR Code",
+      "categoria": "Varejo & Logística",
+      "descricao": "Etiquetas A4 3x6 e térmica 80mm com QR Code vetorial, código de barras, lote e validade.",
+      "url": "https://cromaktechnology.github.io/pt/etiquetas-qr.html"
+    },
+    {
+      "slug": "cromak-honorarios-prazos",
+      "nome": "Honorários & Prazos",
+      "categoria": "Jurídico & Advocacia",
+      "descricao": "Processos CNJ, prazos fatais OAB, Pauta A4 e Nota de Honorários com QR PIX offline.",
+      "url": "https://cromaktechnology.github.io/pt/honorarios-prazos.html"
+    },
+    {
+      "slug": "cromak-gestao-rural-safra",
+      "nome": "Gestão Rural & Safra",
+      "categoria": "Agronegócio & Fazenda",
+      "descricao": "Talhões, insumos, Caderno de Campo A4, Romaneio de Colheita com QR PIX e maquinário.",
+      "url": "https://cromaktechnology.github.io/pt/gestao-rural-safra.html"
+    },
+    {
+      "slug": "cromak-cipa-brigada",
+      "nome": "CIPA & Brigada",
+      "categoria": "Segurança & SESMT",
+      "descricao": "Dimensionamento NR-5/NR-23, extintores INMETRO com QR 80mm, Atas CIPA A4 e 5 cores.",
+      "url": "https://cromaktechnology.github.io/pt/cipa-brigada.html"
     }
   ]
 }

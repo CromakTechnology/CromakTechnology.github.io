@@ -6,16 +6,28 @@
 const PAGINAS_SOMENTE_PT = [
     "acerto-viagem.html",
     "almoxarifado-cautela.html",
+    "assistencia-tecnica.html",
     "backup-vault.html",
+    "certificados-cursos.html",
+    "cipa-brigada.html",
+    "clinica-prontuario.html",
+    "cobranca-inadimplencia.html",
+    "conciliador-ofx.html",
     "condominio.html",
     "controle-frota.html",
     "diario-obra.html",
+    "etiquetas-qr.html",
     "ferias-rescisao.html",
+    "gestao-rural-safra.html",
     "holerite-engine.html",
+    "honorarios-prazos.html",
     "hospedagens.html",
     "imobiliaria-aluguel.html",
     "lgpd-pdf-redactor.html",
+    "manutencao-pmoc.html",
+    "oficina-mecanica.html",
     "orcamentos-os.html",
+    "pet-shop-vet.html",
     "ponto-escala-engine.html",
     "portaria-visitantes.html",
     "recibos-pedidos.html",
@@ -129,18 +141,30 @@ document.addEventListener("DOMContentLoaded", function() {
                             <!-- Submenu: Empresarial & RH (Ordem Alfabética) -->
                             <div class="dropdown-submenu">
                                 <a href="#" class="submenu-btn">${t.cat_business} <span>▸</span></a>
-                                <div class="submenu-content">
+                                <div class="submenu-content submenu-wide">
                                     <a href="${resolverUrlPagina('acerto-viagem.html', isEnglish)}">Acerto de Viagem</a>
                                     <a href="${resolverUrlPagina('almoxarifado-cautela.html', isEnglish)}">Almoxarifado &amp; Cautela</a>
+                                    <a href="${resolverUrlPagina('assistencia-tecnica.html', isEnglish)}">Assistência Técnica</a>
                                     <a href="${resolverUrlPagina('backup-vault.html', isEnglish)}">BackupVault</a>
+                                    <a href="${resolverUrlPagina('certificados-cursos.html', isEnglish)}">Certificados &amp; Cursos</a>
+                                    <a href="${resolverUrlPagina('cipa-brigada.html', isEnglish)}">CIPA &amp; Brigada</a>
+                                    <a href="${resolverUrlPagina('clinica-prontuario.html', isEnglish)}">Clínica &amp; Prontuário</a>
+                                    <a href="${resolverUrlPagina('cobranca-inadimplencia.html', isEnglish)}">Cobrança &amp; Inadimplência</a>
+                                    <a href="${resolverUrlPagina('conciliador-ofx.html', isEnglish)}">Conciliador OFX &amp; Bancário</a>
                                     <a href="${resolverUrlPagina('condominio.html', isEnglish)}">Condomínio</a>
                                     <a href="${resolverUrlPagina('controle-frota.html', isEnglish)}">Controle de Frota &amp; Combustível</a>
                                     <a href="${resolverUrlPagina('diario-obra.html', isEnglish)}">Diário de Obra (RDO) &amp; Medição</a>
+                                    <a href="${resolverUrlPagina('etiquetas-qr.html', isEnglish)}">Etiquetas &amp; QR Code</a>
                                     <a href="${resolverUrlPagina('ferias-rescisao.html', isEnglish)}">Férias &amp; Rescisão</a>
+                                    <a href="${resolverUrlPagina('gestao-rural-safra.html', isEnglish)}">Gestão Rural &amp; Safra</a>
                                     <a href="${resolverUrlPagina('holerite-engine.html', isEnglish)}">Holerite Engine</a>
+                                    <a href="${resolverUrlPagina('honorarios-prazos.html', isEnglish)}">Honorários &amp; Prazos</a>
                                     <a href="${resolverUrlPagina('hospedagens.html', isEnglish)}">Hospedagens</a>
                                     <a href="${resolverUrlPagina('imobiliaria-aluguel.html', isEnglish)}">Imobiliária &amp; Aluguel</a>
+                                    <a href="${resolverUrlPagina('manutencao-pmoc.html', isEnglish)}">Manutenção &amp; PMOC</a>
+                                    <a href="${resolverUrlPagina('oficina-mecanica.html', isEnglish)}">Oficina Mecânica &amp; Auto Center</a>
                                     <a href="${resolverUrlPagina('orcamentos-os.html', isEnglish)}">Orçamentos &amp; OS</a>
+                                    <a href="${resolverUrlPagina('pet-shop-vet.html', isEnglish)}">Pet Shop &amp; Clínica Vet</a>
                                     <a href="${resolverUrlPagina('ponto-escala-engine.html', isEnglish)}">Ponto &amp; Escala Engine</a>
                                     <a href="${resolverUrlPagina('portaria-visitantes.html', isEnglish)}">Portaria, Visitantes &amp; Chaves</a>
                                     <a href="${resolverUrlPagina('recibos-pedidos.html', isEnglish)}">Recibos &amp; Pedidos</a>
@@ -621,6 +645,76 @@ document.addEventListener("DOMContentLoaded", function() {
             keywords: "hospedagens hotel pousada chale pms reserva mapa quartos fnrh diaria check in"
         },
         {
+            file: "oficina-mecanica.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Oficina / OS Veicular" : "Auto Repair / Work Orders",
+            name: "Cromak Oficina Mecânica & Auto Center",
+            desc: lang === "pt" ? "Ordens de Serviço veiculares por placa, revisões por KM, peças e mão de obra, vínculo Commerce 360 e PDF A4 com garantia." : "Vehicle repair orders by license plate, mileage tracking & PDF A4.",
+            keywords: "oficina mecanica auto center placa os veicular revisao km pecas garantia pdf"
+        },
+        {
+            file: "assistencia-tecnica.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Assistência / IMEI / Garantia" : "Repair Shop / IMEI",
+            name: "Cromak Assistência Técnica",
+            desc: lang === "pt" ? "OS para celulares, PCs e eletrônicos com IMEI/Serial, checklist de entrada, laudo técnico, garantia 90 dias e PDF A4." : "Smartphone & PC repair shop OS with IMEI, checklist, warranty & PDF A4.",
+            keywords: "assistencia tecnica celular notebook pc imei serial checklist laudo garantia pdf"
+        },
+        {
+            file: "pet-shop-vet.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Pet Shop / Banho & Vet" : "Pet Shop & Vet",
+            name: "Cromak Pet Shop & Clínica Vet",
+            desc: lang === "pt" ? "Agenda de banho e tosa, cadastro de pets e alergias, carteira de vacinas com reforços, vínculo Commerce 360 e Ficha PDF A4." : "Pet grooming schedule, vaccines, pet records & PDF A4 receipts.",
+            keywords: "pet shop banho tosa clinica veterinaria vacinas tutor pet ficha pdf"
+        },
+        {
+            file: "certificados-cursos.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Educação / Diplomas A4" : "Courses & Certificates",
+            name: "Cromak Certificados & Cursos",
+            desc: lang === "pt" ? "Certificados A4 Frente/Verso com conteúdo programático, hash SHA-256, gestão de turmas, lista de presença, declaração e PIX." : "A4 duplex certificates, courses, attendance lists & offline PIX.",
+            keywords: "certificados cursos treinamentos diploma nr10 nr35 turma matricula lista presenca pix"
+        },
+        {
+            file: "clinica-prontuario.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Clínica / Prontuário CID-10" : "Clinic & EHR",
+            name: "Cromak Clínica & Prontuário",
+            desc: lang === "pt" ? "Agenda médica, prontuário CID-10, Receituário CRM A4, Atestado A4, Cupom 80mm, PIX e WhatsApp 100% offline." : "Medical clinic agenda, EHR, prescriptions, certificates & PIX offline.",
+            keywords: "clinica medica prontuario cid10 receituario crm atestado medico consulta agenda pix whatsapp"
+        },
+        {
+            file: "cobranca-inadimplencia.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Financeiro / Régua & Acordos" : "Collections & Debt Recovery",
+            name: "Cromak Cobrança & Inadimplência",
+            desc: lang === "pt" ? "Régua de cobrança, multa/juros automáticos, Termo de Acordo A4, Carta Extrajudicial, Recibo de Quitação e PIX." : "Debt recovery, automatic late fees, A4 settlement terms & offline PIX.",
+            keywords: "cobranca inadimplencia devedores juros multa acordo confissao divida carta extrajudicial pix"
+        },
+        {
+            file: "conciliador-ofx.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Bancário / Extrato OFX" : "Bank Reconciliation OFX",
+            name: "Cromak Conciliador OFX & Bancário",
+            desc: lang === "pt" ? "Importação OFX/QFX/CSV, deduplicação FITID, conciliação automática por valor e data, e Relatório A4 com SHA-256." : "OFX/QFX/CSV import, FITID deduplication, auto-reconciliation & A4 PDF reports.",
+            keywords: "conciliador ofx qfx csv extrato bancario banco conciliacao financeira fitid"
+        },
+        {
             file: "condominio.html",
             category: "business",
             categoryName: t.cat_business,
@@ -629,6 +723,56 @@ document.addEventListener("DOMContentLoaded", function() {
             name: "Cromak Condomínio",
             desc: lang === "pt" ? "Rateio por fração ideal, multa 2% + juros 1%, bloqueio de reservas, encomendas, atas e Balancete PDF A4." : "HOA fee split, reservations, packages, minutes & financial report PDF A4.",
             keywords: "condominio sindico rateio fracao ideal inadimplencia multa juros reservas encomendas atas balancete pdf"
+        },
+        {
+            file: "cipa-brigada.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "SESMT / NR-5 & NR-23" : "Safety / CIPA & Fire Brigade",
+            name: "Cromak CIPA & Brigada",
+            desc: lang === "pt" ? "Dimensionamento NR-5/NR-23, extintores INMETRO com QR 80mm, atas CIPA A4, gráficos Donut + Barras e 5 cores de tema." : "NR-5/NR-23 sizing, extinguishers with QR labels, A4 minutes & 5 theme colors.",
+            keywords: "cipa brigada incendio nr5 nr23 extintores hidrantes sesmt ata sipat qr code"
+        },
+        {
+            file: "gestao-rural-safra.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Agronegócio / Safra & Campo" : "Agribusiness & Harvest",
+            name: "Cromak Gestão Rural & Safra",
+            desc: lang === "pt" ? "Talhões em hectares, insumos, Caderno de Campo A4, Romaneio de Colheita com QR Code PIX e controle de horímetro." : "Farm plots, inputs, field log A4, harvest receipts with PIX QR & machinery.",
+            keywords: "gestao rural safra agro fazenda talhoes insumos colheita romaneio caderno de campo maquinario"
+        },
+        {
+            file: "honorarios-prazos.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Advocacia / CNJ & OAB" : "Legal Fees & Deadlines",
+            name: "Cromak Honorários & Prazos",
+            desc: lang === "pt" ? "Processos CNJ, prazos fatais OAB, pauta em PDF A4 e Nota de Honorários com QR Code PIX 100% offline." : "Case tracking, legal deadlines, A4 fee notes & offline PIX QR Code.",
+            keywords: "honorarios prazos oab advocacia processos cnj escritorio juridico pauta nota pix"
+        },
+        {
+            file: "etiquetas-qr.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "Etiquetas A4 / QR / Barras" : "Labels & QR Code",
+            name: "Cromak Etiquetas & QR Code",
+            desc: lang === "pt" ? "Folhas de etiquetas A4 3x6 e térmica 80mm com QR Code vetorial offline, código de barras, lote, preço e validade." : "A4 & thermal 80mm labels with offline vector QR Code, barcodes, batch & expiry.",
+            keywords: "etiquetas qr code codigo de barras ean sku gondola patrimonio lote validade a4 termica"
+        },
+        {
+            file: "manutencao-pmoc.html",
+            category: "business",
+            categoryName: t.cat_business,
+            badgeClass: "cromak-badge-business",
+            badge: lang === "pt" ? "HVAC / Lei 13.589/2018" : "HVAC & PMOC",
+            name: "Cromak Manutenção & PMOC",
+            desc: lang === "pt" ? "Plano PMOC (Lei 13.589/2018), parque de equipamentos HVAC, preventivas, Laudo Técnico A4 com ART/TRT e QR PIX." : "HVAC maintenance, PMOC compliance, technical A4 reports & offline PIX.",
+            keywords: "manutencao pmoc hvac ar condicionado climatizacao lei 13589 art trt laudo preventivo"
         },
         {
             file: "imobiliaria-aluguel.html",
@@ -1119,3 +1263,32 @@ function exibirAvisoIdiomaExclusivoPT(paginaAtual) {
         if (e.target === overlay) overlay.style.display = "none";
     });
 }
+
+
+// ============================================================
+// Submenu largo (Empresarial & RH): mantém dentro da tela
+// Tenta 3 colunas, depois 2; se ainda sobrar à direita, desloca para a esquerda.
+// ============================================================
+(function () {
+    function ajustarSubmenuLargo(sub) {
+        const box = sub.querySelector('.submenu-wide');
+        if (!box || window.innerWidth <= 768) return;
+        const margem = 16;
+        const limite = window.innerWidth - margem;
+        box.style.transform = '';
+        for (const cols of [3, 2]) {
+            box.style.columnCount = String(cols);
+            if (box.getBoundingClientRect().right <= limite) return;
+        }
+        const r = box.getBoundingClientRect();
+        const desloc = Math.min(r.right - limite, Math.max(0, r.left - margem));
+        if (desloc > 0) box.style.transform = `translateX(-${Math.round(desloc)}px)`;
+    }
+
+    document.addEventListener('mouseenter', function (e) {
+        const el = e.target;
+        if (el && el.classList && el.classList.contains('dropdown-submenu')) {
+            ajustarSubmenuLargo(el);
+        }
+    }, true);
+})();

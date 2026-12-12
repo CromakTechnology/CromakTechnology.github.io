@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-cipa-brigada",
+  "nome": "Cromak CIPA & Brigada",
+  "subtitulo": "NR-5 / NR-23, Extintores INMETRO, Dimensionamento Automático, Atas CIPA A4 e Etiquetas QR",
+  "url_pagina": "https://cromaktechnology.github.io/pt/cipa-brigada.html",
+  "icone": "images/cipa-brigada/cipa-brigada-hero.jpg",
+  "download_zip": "CipaBrigada_Setup_v1.0.0.zip"
+}

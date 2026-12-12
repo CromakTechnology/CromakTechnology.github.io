@@ -608,65 +608,66 @@
 <section class="section" id="arsenal" style="background: rgba(10, 10, 10, 0.5);">
         <div class="container">
             <h2 class="section-title" style="text-align: center;">Our Native Solutions</h2>
-            <p style="text-align: center; color: var(--text-dim); margin-bottom: 16px;">Explore our complete suite of utilities, compilers, and security tools.</p>
+            <p style="text-align: center; color: var(--text-dim); margin-bottom: 16px;">Complete ecosystem of security, business management, system utilities, media, and compilers — 100% native and offline.</p>
 
-            <!-- Category Filter Pills -->
-            <div class="arsenal-category-pills" role="tablist" aria-label="Filter solutions by category">
-                <button type="button" class="cat-pill active" data-category="todos" role="tab" aria-selected="true">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-                    <span>All</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="seguranca" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <span>Security &amp; Forensics</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="sistema" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
-                    <span>System &amp; Network</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="midia" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-                    <span>Media &amp; Converters</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="dev" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    <span>Dev &amp; Compilers</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="gestao" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>Business &amp; ERP</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="produtividade" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                    <span>Productivity</span>
-                    <span class="cat-count"></span>
-                </button>
-            </div>
+            <!-- Unified Dock: Categories + View Switcher (2/3 Columns) -->
+            <div class="arsenal-toolbar-wrapper">
+                <div class="arsenal-unified-dock">
+                    <div class="arsenal-category-pills" role="tablist" aria-label="Filter solutions by category">
+                        <button type="button" class="cat-pill active" data-category="todos" role="tab" aria-selected="true">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            <span>All</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="seguranca" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Security</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="sistema" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+                            <span>System</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="midia" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+                            <span>Media</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="dev" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <span>Dev</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="gestao" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            <span>Business</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="produtividade" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <span>Productivity</span>
+                            <span class="cat-count"></span>
+                        </button>
+                    </div>
 
-            <!-- Modern View Switcher (2 Columns / 3 Columns) -->
-            <div class="arsenal-view-switch-wrapper">
-                <div class="arsenal-view-switch" role="group" aria-label="Column View Switcher">
-                    <button type="button" class="view-btn active" data-columns="2" aria-label="Display 2 Columns" title="Display 2 Columns">
-                        <svg class="view-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="8" height="18" rx="2"></rect>
-                            <rect x="13" y="3" width="8" height="18" rx="2"></rect>
-                        </svg>
-                        <span class="view-btn-text">2 Columns</span>
-                    </button>
-                    <button type="button" class="view-btn" data-columns="3" aria-label="Display 3 Columns" title="Display 3 Columns">
-                        <svg class="view-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="5.33" height="18" rx="1.5"></rect>
-                            <rect x="9.33" y="3" width="5.33" height="18" rx="1.5"></rect>
-                            <rect x="16.66" y="3" width="5.33" height="18" rx="1.5"></rect>
-                        </svg>
-                        <span class="view-btn-text">3 Columns</span>
-                    </button>
+                    <div class="dock-divider" aria-hidden="true"></div>
+
+                    <div class="arsenal-view-switch-inline" role="group" aria-label="Column View Switcher">
+                        <button type="button" class="view-btn active" data-columns="2" aria-label="Display 2 Columns" title="2 Columns">
+                            <svg class="view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="8" height="18" rx="2"></rect>
+                                <rect x="13" y="3" width="8" height="18" rx="2"></rect>
+                            </svg>
+                        </button>
+                        <button type="button" class="view-btn" data-columns="3" aria-label="Display 3 Columns" title="3 Columns">
+                            <svg class="view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="5.33" height="18" rx="1.5"></rect>
+                                <rect x="9.33" y="3" width="5.33" height="18" rx="1.5"></rect>
+                                <rect x="16.66" y="3" width="5.33" height="18" rx="1.5"></rect>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 

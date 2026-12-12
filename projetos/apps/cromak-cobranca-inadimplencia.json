@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-cobranca-inadimplencia",
+  "nome": "Cromak Cobrança & Inadimplência",
+  "subtitulo": "Régua de Cobrança, Cálculo Automático de Multa/Juros, Acordos, Carta Extrajudicial A4 e PIX Offline",
+  "url_pagina": "https://cromaktechnology.github.io/pt/cobranca-inadimplencia.html",
+  "icone": "images/cobranca-inadimplencia/cobranca-inadimplencia-hero.jpg",
+  "download_zip": "CobrancaInadimplencia_Setup_v1.0.0.zip"
+}

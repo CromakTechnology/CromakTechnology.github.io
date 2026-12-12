@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-honorarios-prazos",
+  "nome": "Cromak Honorários & Prazos",
+  "subtitulo": "Processos CNJ, Prazos Fatais OAB, Notas de Honorários A4 com QR PIX e Pauta de Audiências",
+  "url_pagina": "https://cromaktechnology.github.io/pt/honorarios-prazos.html",
+  "icone": "images/honorarios-prazos/honorarios-prazos-hero.jpg",
+  "download_zip": "HonorariosPrazos_Setup_v1.0.0.zip"
+}

@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-gestao-rural-safra",
+  "nome": "Cromak Gestão Rural & Safra",
+  "subtitulo": "Talhões, Insumos, Caderno de Campo A4, Romaneios de Colheita com QR PIX e Maquinário",
+  "url_pagina": "https://cromaktechnology.github.io/pt/gestao-rural-safra.html",
+  "icone": "images/gestao-rural-safra/gestao-rural-safra-hero.jpg",
+  "download_zip": "GestaoRuralSafra_Setup_v1.0.0.zip"
+}

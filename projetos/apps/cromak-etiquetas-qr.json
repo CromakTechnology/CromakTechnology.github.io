@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-etiquetas-qr",
+  "nome": "Cromak Etiquetas & QR Code",
+  "subtitulo": "Etiquetas A4 3x6 e Térmica 80mm com QR Code Vetorial, Código de Barras, Lote e Validade",
+  "url_pagina": "https://cromaktechnology.github.io/pt/etiquetas-qr.html",
+  "icone": "images/etiquetas-qr/etiquetas-qr-hero.jpg",
+  "download_zip": "EtiquetasQR_Setup_v1.0.0.zip"
+}

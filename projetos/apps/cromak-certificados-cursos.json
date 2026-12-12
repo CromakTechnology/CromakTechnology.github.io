@@ -1,0 +1,14 @@
+{
+  "versao": "1.0.0",
+  "versao_minima": "1.0.0",
+  "url_download": "https://cromaktechnology.github.io/pt/clinica-prontuario.html",
+  "preco": "US$ 9,90",
+  "bloqueados_hwid": [],
+  "aviso_hwid": [],
+  "slug": "cromak-certificados-cursos",
+  "nome": "Cromak Certificados & Cursos",
+  "subtitulo": "Emissor de Certificados A4 Frente/Verso, Gestão de Turmas, Matrículas, Lista de Presença e Cobrança PIX Offline",
+  "url_pagina": "https://cromaktechnology.github.io/pt/certificados-cursos.html",
+  "icone": "images/icones/certificados-cursos.png",
+  "download_zip": "CertificadosCursos_Setup_v1.0.0.zip"
+}

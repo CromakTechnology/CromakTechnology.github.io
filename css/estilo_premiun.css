@@ -231,6 +231,25 @@ nav a:hover {
     display: block;
 }
 
+/* Submenu largo (muitos itens): quebra em colunas no desktop para caber na tela.
+   O js/menu.js ajusta colunas (3 -> 2) e desloca para a esquerda se faltar espaço à direita. */
+@media (min-width: 769px) {
+    .submenu-content.submenu-wide {
+        min-width: 0;
+        width: max-content;
+        padding: 6px 0;
+        column-count: 3;
+        column-gap: 0;
+        column-rule: 1px solid var(--card-border);
+        z-index: 20;
+    }
+    .submenu-content.submenu-wide a {
+        break-inside: avoid;
+        padding: 9px 22px;
+        font-size: 0.92rem;
+    }
+}
+
 /* Ponte invisível para o mouse não perder o menu ao ir para o lado */
 .dropdown-submenu::after {
     content: "";
@@ -2603,27 +2622,39 @@ footer {
 }
 
 .cromak-search-close-btn kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    padding: 3px 7px;
-    font-size: 0.75rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 9px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.06em;
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 7px;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.18);
     transition: all 0.2s ease;
 }
 
 .cromak-search-close-btn:hover kbd {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: #050914;
+    background: linear-gradient(135deg, #00d4ff 0%, #007bff 100%);
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+    transform: translateY(-1px);
 }
 
 .cromak-search-footer-hints kbd {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.25);
     border-radius: 4px;
-    padding: 1px 5px;
+    padding: 1px 6px;
     font-size: 0.7rem;
     font-family: monospace;
-    color: var(--text-dim);
+    color: #38bdf8;
     box-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 

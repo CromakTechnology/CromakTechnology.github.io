@@ -758,65 +758,66 @@
 <section class="section" id="arsenal" style="background: rgba(10, 10, 10, 0.5);">
         <div class="container">
             <h2 class="section-title" style="text-align: center;">Nossas Soluções Nativas</h2>
-            <p style="text-align: center; color: var(--text-dim); margin-bottom: 16px;">Conheça a suíte completa de utilitários e compiladores.</p>
+            <p style="text-align: center; color: var(--text-dim); margin-bottom: 16px;">Ecossistema completo de segurança, gestão empresarial, utilitários, mídia e compiladores — 100% nativos e offline.</p>
 
-            <!-- Filtro de Categorias (Filter Pills) -->
-            <div class="arsenal-category-pills" role="tablist" aria-label="Filtrar soluções por categoria">
-                <button type="button" class="cat-pill active" data-category="todos" role="tab" aria-selected="true">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-                    <span>Todos</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="seguranca" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <span>Segurança &amp; Forense</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="sistema" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
-                    <span>Sistema &amp; Rede</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="midia" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-                    <span>Mídia &amp; Conversores</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="dev" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    <span>Dev &amp; Compiladores</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="gestao" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>Gestão &amp; Empresarial</span>
-                    <span class="cat-count"></span>
-                </button>
-                <button type="button" class="cat-pill" data-category="produtividade" role="tab" aria-selected="false">
-                    <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                    <span>Produtividade</span>
-                    <span class="cat-count"></span>
-                </button>
-            </div>
+            <!-- Dock Unificado: Categorias + Visualização (2/3 Colunas) -->
+            <div class="arsenal-toolbar-wrapper">
+                <div class="arsenal-unified-dock">
+                    <div class="arsenal-category-pills" role="tablist" aria-label="Filtrar soluções por categoria">
+                        <button type="button" class="cat-pill active" data-category="todos" role="tab" aria-selected="true">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            <span>Todos</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="seguranca" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Segurança</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="sistema" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+                            <span>Sistema</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="midia" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+                            <span>Mídia</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="dev" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <span>Dev</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="gestao" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            <span>Empresarial</span>
+                            <span class="cat-count"></span>
+                        </button>
+                        <button type="button" class="cat-pill" data-category="produtividade" role="tab" aria-selected="false">
+                            <svg class="cat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <span>Produtividade</span>
+                            <span class="cat-count"></span>
+                        </button>
+                    </div>
 
-            <!-- Controles Modernos de Visualização (2 Colunas / 3 Colunas) -->
-            <div class="arsenal-view-switch-wrapper">
-                <div class="arsenal-view-switch" role="group" aria-label="Visualização em Colunas">
-                    <button type="button" class="view-btn active" data-columns="2" aria-label="Exibir em 2 Colunas" title="Exibir em 2 Colunas">
-                        <svg class="view-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="8" height="18" rx="2"></rect>
-                            <rect x="13" y="3" width="8" height="18" rx="2"></rect>
-                        </svg>
-                        <span class="view-btn-text">2 Colunas</span>
-                    </button>
-                    <button type="button" class="view-btn" data-columns="3" aria-label="Exibir em 3 Colunas" title="Exibir em 3 Colunas">
-                        <svg class="view-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="5.33" height="18" rx="1.5"></rect>
-                            <rect x="9.33" y="3" width="5.33" height="18" rx="1.5"></rect>
-                            <rect x="16.66" y="3" width="5.33" height="18" rx="1.5"></rect>
-                        </svg>
-                        <span class="view-btn-text">3 Colunas</span>
-                    </button>
+                    <div class="dock-divider" aria-hidden="true"></div>
+
+                    <div class="arsenal-view-switch-inline" role="group" aria-label="Visualização em Colunas">
+                        <button type="button" class="view-btn active" data-columns="2" aria-label="Exibir em 2 Colunas" title="2 Colunas">
+                            <svg class="view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="8" height="18" rx="2"></rect>
+                                <rect x="13" y="3" width="8" height="18" rx="2"></rect>
+                            </svg>
+                        </button>
+                        <button type="button" class="view-btn" data-columns="3" aria-label="Exibir em 3 Colunas" title="3 Colunas">
+                            <svg class="view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="5.33" height="18" rx="1.5"></rect>
+                                <rect x="9.33" y="3" width="5.33" height="18" rx="1.5"></rect>
+                                <rect x="16.66" y="3" width="5.33" height="18" rx="1.5"></rect>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1204,6 +1205,138 @@
                         <h3>Hospedagens</h3>
                         <p>PMS para pousadas, hotéis e chalés com mapa visual de quartos, reservas, tarifas, FNRH em PDF e fechamento de caixa.</p>
                         <a href="hospedagens.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/oficina-mecanica/oficina-mecanica-hero.jpg" alt="Cromak Oficina Mecânica &amp; Auto Center">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Oficina Mecânica &amp; Auto Center</h3>
+                        <p>Ordens de Serviço veiculares por placa, revisões por KM, peças e mão de obra, vínculo Commerce 360 e PDF A4 com garantia.</p>
+                        <a href="oficina-mecanica.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/assistencia-tecnica/assistencia-tecnica-hero.jpg" alt="Cromak Assistência Técnica">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Assistência Técnica</h3>
+                        <p>OS para celulares, notebooks e eletrônicos com IMEI/Serial, checklist de entrada, laudo técnico, garantia e PDF A4.</p>
+                        <a href="assistencia-tecnica.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/pet-shop-vet/pet-shop-vet-hero.jpg" alt="Cromak Pet Shop &amp; Clínica Vet">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Pet Shop &amp; Clínica Vet</h3>
+                        <p>Agenda de banho e tosa, cadastro de pets e alergias, carteira de vacinação com reforços, vínculo Commerce 360 e Ficha PDF A4.</p>
+                        <a href="pet-shop-vet.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/cipa-brigada/cipa-brigada-hero.jpg" alt="Cromak CIPA &amp; Brigada">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>CIPA &amp; Brigada</h3>
+                        <p>NR-5 / NR-23 com dimensionamento automático, extintores INMETRO com QR 80mm, Atas A4, Donut + Barras e 5 cores de tema.</p>
+                        <a href="cipa-brigada.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/gestao-rural-safra/gestao-rural-safra-hero.jpg" alt="Cromak Gestão Rural &amp; Safra">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Gestão Rural &amp; Safra</h3>
+                        <p>Talhões em hectares, custos de insumos, Caderno de Campo A4, Romaneio de Colheita com QR PIX e maquinário.</p>
+                        <a href="gestao-rural-safra.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/honorarios-prazos/honorarios-prazos-hero.jpg" alt="Cromak Honorários &amp; Prazos">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Honorários &amp; Prazos</h3>
+                        <p>Processos CNJ, prazos fatais OAB, Pauta A4 e Nota de Honorários Advocatícios com QR Code PIX offline.</p>
+                        <a href="honorarios-prazos.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/etiquetas-qr/etiquetas-qr-hero.jpg" alt="Cromak Etiquetas &amp; QR Code">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Etiquetas &amp; QR Code</h3>
+                        <p>Folhas A4 (3x6) e térmicas 80mm com QR Code vetorial offline, código de barras, preço, lote e validade.</p>
+                        <a href="etiquetas-qr.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/manutencao-pmoc/manutencao-pmoc-hero.jpg" alt="Cromak Manutenção &amp; PMOC">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Manutenção &amp; PMOC</h3>
+                        <p>Plano PMOC (Lei 13.589/2018), parque HVAC em BTUs/TRs, preventivas, Laudo Técnico A4 e cobrança PIX offline.</p>
+                        <a href="manutencao-pmoc.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/conciliador-ofx/conciliador-ofx-hero.jpg" alt="Cromak Conciliador OFX &amp; Bancário">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Conciliador OFX &amp; Bancário</h3>
+                        <p>Importação OFX/QFX/CSV, deduplicação FITID, conciliação automática por valor/data e Relatório Executivo A4 offline.</p>
+                        <a href="conciliador-ofx.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/cobranca-inadimplencia/cobranca-inadimplencia-hero.jpg" alt="Cromak Cobrança &amp; Inadimplência">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Cobrança &amp; Inadimplência</h3>
+                        <p>Régua de cobrança, cálculo automático de multa/juros, acordos parcelados, Carta Extrajudicial A4 e cobrança PIX offline.</p>
+                        <a href="cobranca-inadimplencia.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/certificados-cursos/certificados-cursos-hero.jpg" alt="Cromak Certificados &amp; Cursos">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Certificados &amp; Cursos</h3>
+                        <p>Emissor de certificados A4 frente/verso com conteúdo programático, hash SHA-256, turmas, lista de presença e cobrança PIX offline.</p>
+                        <a href="certificados-cursos.html" class="btn-arsenal">Acessar Produto</a>
+                    </div>
+                </div>
+
+                <div class="arsenal-card" data-category="gestao">
+                    <div class="arsenal-img-container">
+                        <img src="../images/clinica-prontuario/clinica-prontuario-hero.jpg" alt="Cromak Clínica &amp; Prontuário">
+                    </div>
+                    <div class="arsenal-content">
+                        <h3>Clínica &amp; Prontuário</h3>
+                        <p>Agenda médica, prontuário CID-10, Receituário CRM A4, Atestado A4, Cupom 80mm, cobrança PIX Copia e Cola e WhatsApp offline.</p>
+                        <a href="clinica-prontuario.html" class="btn-arsenal">Acessar Produto</a>
                     </div>
                 </div>
 

@@ -719,34 +719,55 @@
 }
 
 /* =========================================================
-   FILTRO DE CATEGORIAS DO ARSENAL (FILTER PILLS / CHIPS)
+   DOCK UNIFICADO DO ARSENAL (CATEGORIAS + COLUNAS EM 1 LINHA)
 ========================================================= */
-.arsenal-category-pills {
+.arsenal-toolbar-wrapper {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+    margin: 22px auto 34px auto;
+    padding: 0 8px;
+}
+
+.arsenal-unified-dock {
+    display: inline-flex;
     align-items: center;
-    gap: 7px;
-    margin: 18px auto 16px auto;
-    max-width: 1220px;
+    gap: 8px;
+    padding: 5px 7px;
+    background: rgba(13, 17, 26, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9999px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    max-width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.arsenal-unified-dock:hover {
+    border-color: rgba(0, 212, 255, 0.28);
+}
+
+.arsenal-category-pills {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 3px;
 }
 
 .cat-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: 5px;
+    padding: 7px 12px;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    color: #cbd5e1;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #94a3b8;
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     user-select: none;
     outline: none;
     white-space: nowrap;
@@ -755,27 +776,24 @@
 .cat-pill .cat-icon {
     width: 13px;
     height: 13px;
-    opacity: 0.78;
+    opacity: 0.75;
     flex-shrink: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
 }
 
 .cat-pill .cat-count {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.07);
+    color: #7c8ca3;
     transition: all 0.2s ease;
 }
 
 .cat-pill:hover {
-    background: rgba(0, 212, 255, 0.09);
-    border-color: rgba(0, 212, 255, 0.45);
-    color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
 }
 
 .cat-pill:hover .cat-icon {
@@ -785,11 +803,9 @@
 
 .cat-pill.active {
     background: linear-gradient(135deg, #00d4ff 0%, #007bff 100%);
-    border-color: transparent;
     color: #050914;
     font-weight: 700;
-    box-shadow: 0 0 16px rgba(0, 212, 255, 0.42), 0 3px 10px rgba(0, 123, 255, 0.3);
-    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.42), 0 2px 8px rgba(0, 123, 255, 0.3);
 }
 
 .cat-pill.active .cat-icon {
@@ -798,8 +814,28 @@
 }
 
 .cat-pill.active .cat-count {
-    background: rgba(5, 9, 20, 0.22);
+    background: rgba(5, 9, 20, 0.2);
     color: #050914;
+}
+
+.dock-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+.arsenal-view-switch-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.arsenal-view-switch-inline .view-btn {
+    padding: 7px 9px;
+    border-radius: 9999px;
+    gap: 0;
 }
 
 .arsenal-card.is-hidden {
@@ -807,7 +843,7 @@
 }
 
 .arsenal-card.cat-fade-in {
-    animation: catCardFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: catCardFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes catCardFadeIn {
@@ -821,20 +857,24 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+    .arsenal-unified-dock {
+        border-radius: 18px;
+        padding: 6px;
+    }
+
     .arsenal-category-pills {
-        gap: 6px;
-        margin: 14px auto 14px auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dock-divider,
+    .arsenal-view-switch-inline {
+        display: none;
     }
 
     .cat-pill {
-        padding: 5px 10px;
+        padding: 6px 10px;
         font-size: 0.74rem;
-        gap: 5px;
-    }
-
-    .cat-pill .cat-icon {
-        width: 12px;
-        height: 12px;
     }
 }
